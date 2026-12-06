@@ -1,7 +1,5 @@
-# Reports
+# Reports (Version v1.1)
 
-GitHub cannot typeset HTML. If you click `index.html` you will see CSS source — that is not the report.
+**Formatted web reports:** [https://robomacro.com/GlobalMacroTrainingDataset/](https://robomacro.com/GlobalMacroTrainingDataset/)
 
-**Read the formatted reports here:** [https://robomacro.com/GlobalMacroTrainingDataset/](https://robomacro.com/GlobalMacroTrainingDataset/)
-
-Each folder has a `README.md` GitHub will render: cover briefing, thirty country chapters, charts, and links to the Q1–Q20 JSON.
+Each folder contains a GitHub-rendered `README.md` with charts, 30-country summary table, grounded country notes, `layer_a.jsonl`, `records/*.json`, and `numbers/*.json`.

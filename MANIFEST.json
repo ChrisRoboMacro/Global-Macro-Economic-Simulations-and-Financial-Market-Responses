@@ -1,9 +1,18 @@
 {
   "product": "Global Macro Economic Simulations and Financial Market Responses",
+  "dataset_version": "v1.1",
+  "engine": "global_macro_v6401",
+  "contract": "v6.401",
   "n_train": 240,
   "n_eval": 60,
+  "n_train_qa": 280,
+  "n_eval_qa": 70,
+  "n_tool_use": 44,
+  "n_sft_train": 376,
+  "n_sft_eval": 92,
   "n_shocks": 10,
   "n_reports": 10,
+  "n_series": 47,
   "forbidden_excluded": [
     ".env",
     "DATASHEET.md",
@@ -13,5 +22,67 @@
     "mapping.json",
     "result.json"
   ],
-  "model_included": false
+  "model_included": false,
+  "solve_meta": [
+    {
+      "id": "us_hike_200",
+      "iterations": 18,
+      "final_residual": 6.450623697233007e-06,
+      "solve_time_s": 1.908
+    },
+    {
+      "id": "us_cut_200",
+      "iterations": 18,
+      "final_residual": 6.437259407130619e-06,
+      "solve_time_s": 1.902
+    },
+    {
+      "id": "oil_200",
+      "iterations": 28,
+      "final_residual": 9.63051403196142e-06,
+      "solve_time_s": 2.894
+    },
+    {
+      "id": "oil_50",
+      "iterations": 9,
+      "final_residual": 8.009127572831867e-06,
+      "solve_time_s": 1.013
+    },
+    {
+      "id": "metals_cut_20",
+      "iterations": 7,
+      "final_residual": 7.44209552134466e-06,
+      "solve_time_s": 0.818
+    },
+    {
+      "id": "uk_housing_25",
+      "iterations": 10,
+      "final_residual": 5.62583484800365e-06,
+      "solve_time_s": 1.126
+    },
+    {
+      "id": "vix_80",
+      "iterations": 12,
+      "final_residual": 5.5349874077135e-06,
+      "solve_time_s": 1.366
+    },
+    {
+      "id": "risk_250",
+      "iterations": 17,
+      "final_residual": 9.158299954343234e-06,
+      "solve_time_s": 1.83
+    },
+    {
+      "id": "tariff_us_cn_25",
+      "iterations": 9,
+      "final_residual": 3.5981078183250706e-06,
+      "solve_time_s": 1.041
+    },
+    {
+      "id": "oil180_us150",
+      "iterations": 23,
+      "final_residual": 6.5429547765529644e-06,
+      "solve_time_s": 2.424
+    }
+  ]
 }

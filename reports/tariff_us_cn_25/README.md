@@ -1,1451 +1,249 @@
-# Global Macro Economic Simulations and Financial Market Responses
+# US-China tariffs 25% each way (v1.1 / v6.401)
 
-v6 · IRF · evaluation
+**Split:** `eval` · **Engine:** `global_macro_v6401` · **Series:** 47 (Q1–Q20)
 
-**Open the typeset report (this is the document):** https://robomacro.com/GlobalMacroTrainingDataset/tariff_us_cn_25/
+**Formatted web report:** [https://robomacro.com/GlobalMacroTrainingDataset/tariff_us_cn_25/](https://robomacro.com/GlobalMacroTrainingDataset/tariff_us_cn_25/)
 
-GitHub and Hugging Face show `.html` as source code. That is not the report. Read it on robomacro.com, or keep scrolling this page.
+## Active ShockSpec
 
-## What's the impact of US-China tariffs 25% each way?
+```json
+{
+  "bilateral_tariffs": [
+    {
+      "origin": "US",
+      "target": "CN",
+      "rate": 0.25
+    },
+    {
+      "origin": "CN",
+      "target": "US",
+      "rate": 0.25
+    }
+  ]
+}
+```
 
-Bilateral tariffs at 25%. Every path is a model impulse response versus baseline, not a forecast and not financial advice.
+## Charts
 
-### Summary
+![GDP Peak Ranking](charts/gdp_peak_ranking.png)
 
-This note traces the model response to 25% US–China tariffs each way. Every path is an impulse response versus an unchanged baseline — not a forecast of what will happen in the world and not a reading of market data. The chapters that follow are already sorted by the size of the GDP response.
+![Top 4 GDP Paths](charts/top4_gdp_paths.png)
 
-China is where the shock lands. GDP contracts by 0.51% by Q1, a first-order GDP response for 25% US–China tariffs each way. Equities soften 1.07%, and the three-year CPI impulse is +0.66 percentage points. The move shows up first in government debt, then in private investment and the trade balance. That is the main adjustment: a change in financial conditions and real income, then the usual lag into activity and prices. It is the conditional elasticity to the shock that was switched on, not a prediction that this path will be realised.
+![3-Year CPI Ranking](charts/cpi_3yr_ranking.png)
 
-Spillovers are not a carbon copy of that first path. The United States contracts by 0.33% versus baseline by Q17 — a first-order GDP response. Equities soften 1.10%, and the three-year CPI impulse is +1.19 percentage points. The move shows up first in private investment, then in government debt and the trade balance. Canada expands by 0.19% versus baseline by Q1 — a moderate GDP response. Equities firm 0.48%. The move shows up first in private investment, then in the trade balance and household consumption. Mexico expands by 0.19% versus baseline by Q1 — a moderate GDP response. Equities firm 0.34%. The move shows up first in private investment, then in the trade balance and government debt. The contrast is the point: the two tariffed economies do not print the same path as a bystander that only sees diverted trade.
+## 30-Country Summary
 
-Malaysia expands by 0.14% versus baseline by Q1 — a moderate GDP response. Equities firm 0.38%. The move shows up first in private investment, then in government debt and the trade balance.
+| Country | GDP Peak | CPI 3yr | Policy Rate Peak | Real Rate Peak | Equity Peak | RER Peak (+=depr.) |
+|---|---|---|---|---|---|---|
+| CN (China) | -0.51% (Q1) | +0.66 pp | -0.21 pp | -0.37 pp | -1.07% (Q1) | +0.17% |
+| US (United States) | -0.33% (Q17) | +1.19 pp | +0.51 pp | -0.40 pp | -1.10% (Q16) | -0.70% |
+| CA (Canada) | +0.19% (Q1) | -0.01 pp | +0.06 pp | +0.07 pp | +0.48% (Q1) | +0.09% |
+| MX (Mexico) | +0.19% (Q1) | +0.04 pp | +0.02 pp | +0.01 pp | +0.34% (Q1) | +0.09% |
+| MY (Malaysia) | +0.14% (Q1) | -0.01 pp | +0.03 pp | +0.03 pp | +0.38% (Q1) | +0.03% |
+| TH (Thailand) | +0.12% (Q1) | -0.02 pp | +0.03 pp | +0.03 pp | +0.31% (Q1) | -0.04% |
+| KR (South Korea) | +0.11% (Q1) | -0.00 pp | +0.03 pp | +0.03 pp | +0.28% (Q1) | -0.10% |
+| CL (Chile) | +0.10% (Q1) | +0.01 pp | +0.01 pp | +0.01 pp | +0.23% (Q1) | +0.18% |
+| SA (Saudi Arabia) | -0.10% (Q16) | -0.14 pp | +0.51 pp | +0.57 pp | -0.43% (Q15) | -0.38% |
+| CH (Switzerland) | +0.09% (Q1) | -0.02 pp | +0.02 pp | +0.02 pp | +0.36% (Q1) | -0.05% |
+| ZA (South Africa) | +0.07% (Q1) | -0.00 pp | +0.01 pp | -0.00 pp | +0.29% (Q1) | +0.14% |
+| JP (Japan) | +0.06% (Q1) | -0.03 pp | -0.00 pp | +0.01 pp | +0.18% (Q2) | -0.08% |
+| CO (Colombia) | +0.04% (Q1) | -0.02 pp | -0.01 pp | -0.01 pp | +0.08% (Q1) | +0.13% |
+| IT (Italy) | +0.04% (Q2) | -0.02 pp | -0.01 pp | +0.01 pp | +0.08% (Q3) | -0.02% |
+| DE (Germany) | +0.04% (Q2) | -0.02 pp | -0.01 pp | +0.01 pp | +0.08% (Q2) | -0.02% |
+| AU (Australia) | +0.04% (Q1) | -0.01 pp | +0.01 pp | +0.01 pp | +0.10% (Q1) | +0.43% |
+| SE (Sweden) | +0.04% (Q1) | -0.01 pp | -0.01 pp | +0.01 pp | +0.11% (Q1) | +0.07% |
+| BR (Brazil) | +0.03% (Q1) | -0.02 pp | -0.02 pp | -0.01 pp | +0.07% (Q1) | +0.10% |
+| IN (India) | +0.03% (Q16) | -0.04 pp | -0.02 pp | -0.01 pp | +0.09% (Q15) | -0.01% |
+| UK (United Kingdom) | +0.03% (Q1) | -0.02 pp | -0.00 pp | +0.01 pp | +0.08% (Q1) | -0.02% |
+| AR (Argentina) | +0.03% (Q15) | -0.02 pp | -0.02 pp | -0.00 pp | +0.04% (Q13) | +0.04% |
+| NO (Norway) | -0.03% (Q15) | -0.02 pp | -0.02 pp | -0.02 pp | -0.06% (Q15) | +0.19% |
+| TR (Turkey) | +0.03% (Q14) | -0.02 pp | -0.02 pp | -0.01 pp | +0.05% (Q13) | -0.01% |
+| FR (France) | +0.03% (Q1) | -0.02 pp | -0.01 pp | +0.01 pp | +0.06% (Q2) | -0.01% |
+| ID (Indonesia) | +0.03% (Q17) | -0.03 pp | -0.02 pp | +0.01 pp | +0.05% (Q16) | +0.05% |
+| NG (Nigeria) | +0.02% (Q18) | -0.06 pp | -0.03 pp | +0.01 pp | +0.03% (Q16) | +0.06% |
+| RU (Russia) | -0.02% (Q9) | -0.04 pp | -0.02 pp | -0.01 pp | -0.02% (Q9) | +0.10% |
+| NL (Netherlands) | +0.02% (Q1) | -0.02 pp | -0.01 pp | +0.01 pp | +0.05% (Q1) | +0.03% |
+| ES (Spain) | +0.02% (Q2) | -0.02 pp | -0.01 pp | +0.01 pp | +0.03% (Q3) | -0.01% |
+| PL (Poland) | +0.01% (Q20) | -0.02 pp | -0.01 pp | +0.01 pp | +0.03% (Q4) | -0.02% |
 
-For the lead economy, China, the financial backdrop looks like this. On the government curve, 30-year bond prices rally 2.08% by Q8, and unused tenors stay in the background rather than getting a sentence each; the home currency is weaker versus the dollar (+0.87% in Q20). Treat those as the financial backdrop, not as extra shocks, unless they appear in the active treatment.
+## Country Notes
 
-Read GDP as percent of baseline GDP: −0.52 is minus half a percent, never −52%. A 200 basis-point move is 2.00 percentage points on the policy rate. CPI over three years is the sum of twelve quarterly impulses, not an annualised rate. A rising real exchange rate is a real depreciation — a weaker, more competitive home currency.
+### China (CN)
 
-The remaining economies are smaller spillovers, written in the same order in the chapters that follow. Each chapter is a desk note, not a catalog of every series. This material is a model-based summary and is not financial advice.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **China (CN)** records a peak GDP deviation of **-0.51%** in **Q1** (trajectory: Q4 -0.49%, Q8 -0.48%, Q12 -0.45%, Q20 -0.36%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **+0.66 pp**, while unemployment peaks at **+0.11 pp** (Q10). Policy rates peak at **-0.21 pp** (Q20), with the annualized real policy rate peaking at **-0.37 pp** (Q1) and 10-year government yields moving **-0.20 pp** (Q14). In financial and housing markets, equities reach **-1.07%** in Q1 and house prices peak at **-0.68%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.17% (higher RER = weaker home currency) (peak Q20), and the nominal effective exchange rate shows a nominal depreciation of -0.23% (lower NEER = weaker currency) (peak Q20).
 
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_cn.json`](records/irf_v6401_tariff_us_cn_25_cn.json)
 
-![CN GDP](charts/global_CN_Y.png)
+### United States (US)
 
-![US GDP](charts/global_US_Y.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **United States (US)** records a peak GDP deviation of **-0.33%** in **Q17** (trajectory: Q4 -0.09%, Q8 -0.18%, Q12 -0.28%, Q20 -0.32%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **+1.19 pp**, while unemployment peaks at **+0.23 pp** (Q20). Policy rates peak at **+0.51 pp** (Q6), with the annualized real policy rate peaking at **-0.40 pp** (Q1) and 10-year government yields moving **+0.12 pp** (Q1). In financial and housing markets, equities reach **-1.10%** in Q16 and house prices peak at **-0.41%** in Q20. On the external side, the real exchange rate shows a real appreciation of -0.70% (lower RER = stronger home currency) (peak Q20), and the nominal effective exchange rate shows a nominal appreciation of +0.74% (higher NEER = stronger currency) (peak Q20).
 
-![CA GDP](charts/global_CA_Y.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_us.json`](records/irf_v6401_tariff_us_cn_25_us.json)
 
-![MX GDP](charts/global_MX_Y.png)
+### Canada (CA)
 
-![US Equity Index](charts/global_US_equity.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Canada (CA)** records a peak GDP deviation of **+0.19%** in **Q1** (trajectory: Q4 +0.17%, Q8 +0.13%, Q12 +0.10%, Q20 +0.07%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.01 pp**, while unemployment peaks at **-0.09 pp** (Q7). Policy rates peak at **+0.06 pp** (Q8), with the annualized real policy rate peaking at **+0.07 pp** (Q8) and 10-year government yields moving **+0.05 pp** (Q4). In financial and housing markets, equities reach **+0.48%** in Q1 and house prices peak at **+0.15%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.09% (higher RER = weaker home currency) (peak Q11), and the nominal effective exchange rate shows a nominal depreciation of -0.45% (lower NEER = weaker currency) (peak Q17).
 
-![US Policy Rate](charts/global_US_i.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_ca.json`](records/irf_v6401_tariff_us_cn_25_ca.json)
 
-## CN — China
+### Mexico (MX)
 
-The main impact of 25% US–China tariffs each way on China is a large drop in GDP of 0.51% by Q1. This is a model impulse response versus baseline, not a forecast. Equities soften 1.07% by Q1. The three-year CPI impulse is +0.66 percentage points.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Mexico (MX)** records a peak GDP deviation of **+0.19%** in **Q1** (trajectory: Q4 +0.17%, Q8 +0.14%, Q12 +0.11%, Q20 +0.09%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **+0.04 pp**, while unemployment peaks at **-0.02 pp** (Q7). Policy rates peak at **+0.02 pp** (Q20), with the annualized real policy rate peaking at **+0.01 pp** (Q13) and 10-year government yields moving **+0.03 pp** (Q18). In financial and housing markets, equities reach **+0.34%** in Q1 and house prices peak at **+0.21%** in Q17. On the external side, the real exchange rate shows a real depreciation of +0.09% (higher RER = weaker home currency) (peak Q13), and the nominal effective exchange rate shows a nominal depreciation of -0.40% (lower NEER = weaker currency) (peak Q17).
 
-Demand and trade. Government debt falls 4.59% by Q20; private investment falls 1.43% by Q1; the trade balance (net exports — this model does not split imports from exports) softens to -0.45% in Q1; household consumption falls 0.38% by Q4; related moves also show up in government spending.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_mx.json`](records/irf_v6401_tariff_us_cn_25_mx.json)
 
-Labour. Real wages fall 0.59% by Q20; employment falls 0.44% by Q17; unemployment rises by +0.11 percentage points in Q10.
+### Malaysia (MY)
 
-Prices. Firms' marginal cost falls 0.30% by Q1; CPI inflation rises 0.09 percentage points by Q1; domestic inflation rises 0.07 percentage points by Q1.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Malaysia (MY)** records a peak GDP deviation of **+0.14%** in **Q1** (trajectory: Q4 +0.13%, Q8 +0.11%, Q12 +0.10%, Q20 +0.08%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.01 pp**, while unemployment peaks at **-0.03 pp** (Q8). Policy rates peak at **+0.03 pp** (Q20), with the annualized real policy rate peaking at **+0.03 pp** (Q11) and 10-year government yields moving **+0.03 pp** (Q11). In financial and housing markets, equities reach **+0.38%** in Q1 and house prices peak at **+0.19%** in Q20. On the external side, the real exchange rate shows nearly unchanged (+0.03%) (peak Q4), and the nominal effective exchange rate shows a nominal depreciation of -0.08% (lower NEER = weaker currency) (peak Q13).
 
-Policy rates and the government curve. 30-year bond prices rally 2.08% by Q8; 10-year bond prices rally 1.63% by Q14; benchmark bond prices rally 1.05% by Q20; 5-year bond prices rally 1.01% by Q20; related moves also show up in 2-year bond prices, 2-year government yields, 5-year government yields; the rest of the government curve barely moves.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_my.json`](records/irf_v6401_tariff_us_cn_25_my.json)
 
-Exchange rates. The home currency is weaker versus the dollar (+0.87% in Q20); the NEER prints a trade-weighted depreciation (-0.23% in Q20); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.17% in Q20.
+### Thailand (TH)
 
-Equities and risk. Equity prices fall 1.07% by Q1; Tobin's Q (the value of installed capital) falls 1.00% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Thailand (TH)** records a peak GDP deviation of **+0.12%** in **Q1** (trajectory: Q4 +0.12%, Q8 +0.10%, Q12 +0.09%, Q20 +0.08%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q9). Policy rates peak at **+0.03 pp** (Q20), with the annualized real policy rate peaking at **+0.03 pp** (Q12) and 10-year government yields moving **+0.03 pp** (Q17). In financial and housing markets, equities reach **+0.31%** in Q1 and house prices peak at **+0.17%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.04%) (peak Q20), and the nominal effective exchange rate shows essentially flat (-0.03%) (peak Q10).
 
-Housing and credit. House prices fall 0.68% by Q20; bank equity falls 0.22% by Q20; bank credit supply falls 0.17% by Q20.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_th.json`](records/irf_v6401_tariff_us_cn_25_th.json)
 
-Commodities. Other published commodity prices stay within 3% of their baselines.
+### South Korea (KR)
 
-Sectors and capital. Services output falls 0.30% by Q1; manufacturing output falls 0.16% by Q1; the capital stock falls 0.11% by Q20.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **South Korea (KR)** records a peak GDP deviation of **+0.11%** in **Q1** (trajectory: Q4 +0.10%, Q8 +0.09%, Q12 +0.08%, Q20 +0.06%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.00 pp**, while unemployment peaks at **-0.04 pp** (Q8). Policy rates peak at **+0.03 pp** (Q20), with the annualized real policy rate peaking at **+0.03 pp** (Q10) and 10-year government yields moving **+0.03 pp** (Q8). In financial and housing markets, equities reach **+0.28%** in Q1 and house prices peak at **+0.12%** in Q20. On the external side, the real exchange rate shows a real appreciation of -0.10% (lower RER = stronger home currency) (peak Q20), and the nominal effective exchange rate shows essentially flat (+0.04%) (peak Q3).
 
-By Q20, GDP is still -0.36% from baseline.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_kr.json`](records/irf_v6401_tariff_us_cn_25_kr.json)
 
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
+### Chile (CL)
 
-![GDP](charts/CN_Y.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Chile (CL)** records a peak GDP deviation of **+0.10%** in **Q1** (trajectory: Q4 +0.09%, Q8 +0.08%, Q12 +0.07%, Q20 +0.06%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **+0.01 pp**, while unemployment peaks at **-0.03 pp** (Q8). Policy rates peak at **+0.01 pp** (Q20), with the annualized real policy rate peaking at **+0.01 pp** (Q20) and 10-year government yields moving **+0.02 pp** (Q19). In financial and housing markets, equities reach **+0.23%** in Q1 and house prices peak at **+0.12%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.18% (higher RER = weaker home currency) (peak Q8), and the nominal effective exchange rate shows a nominal depreciation of -0.27% (lower NEER = weaker currency) (peak Q13).
 
-![CPI Inflation](charts/CN_pi_cpi.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_cl.json`](records/irf_v6401_tariff_us_cn_25_cl.json)
 
-![Equity Index](charts/CN_equity.png)
+### Saudi Arabia (SA)
 
-![Gold Price](charts/CN_P_gold.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Saudi Arabia (SA)** records a peak GDP deviation of **-0.10%** in **Q16** (trajectory: Q4 -0.00%, Q8 -0.04%, Q12 -0.08%, Q20 -0.08%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.14 pp**, while unemployment peaks at **+0.04 pp** (Q19). Policy rates peak at **+0.51 pp** (Q6), with the annualized real policy rate peaking at **+0.57 pp** (Q6) and 10-year government yields moving **+0.12 pp** (Q1). In financial and housing markets, equities reach **-0.43%** in Q15 and house prices peak at **-0.18%** in Q20. On the external side, the real exchange rate shows a real appreciation of -0.38% (lower RER = stronger home currency) (peak Q15), and the nominal effective exchange rate shows a nominal appreciation of +0.30% (higher NEER = stronger currency) (peak Q15).
 
-![Wheat Price](charts/CN_P_wheat.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_sa.json`](records/irf_v6401_tariff_us_cn_25_sa.json)
 
-![Food Price](charts/CN_P_food.png)
+### Switzerland (CH)
 
-![Copper Price](charts/CN_P_copper.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Switzerland (CH)** records a peak GDP deviation of **+0.09%** in **Q1** (trajectory: Q4 +0.08%, Q8 +0.07%, Q12 +0.06%, Q20 +0.06%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.04 pp** (Q7). Policy rates peak at **+0.02 pp** (Q20), with the annualized real policy rate peaking at **+0.02 pp** (Q11) and 10-year government yields moving **+0.02 pp** (Q19). In financial and housing markets, equities reach **+0.36%** in Q1 and house prices peak at **+0.10%** in Q20. On the external side, the real exchange rate shows a real appreciation of -0.05% (lower RER = stronger home currency) (peak Q20), and the nominal effective exchange rate shows essentially flat (-0.02%) (peak Q14).
 
-![Metals Price](charts/CN_P_metals.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_ch.json`](records/irf_v6401_tariff_us_cn_25_ch.json)
 
-![Energy Price](charts/CN_P_energy.png)
+### South Africa (ZA)
 
-![VIX](charts/CN_vix.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **South Africa (ZA)** records a peak GDP deviation of **+0.07%** in **Q1** (trajectory: Q4 +0.07%, Q8 +0.06%, Q12 +0.06%, Q20 +0.05%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.00 pp**, while unemployment peaks at **-0.02 pp** (Q10). Policy rates peak at **+0.01 pp** (Q20), with the annualized real policy rate peaking at **-0.00 pp** (Q7) and 10-year government yields moving **+0.01 pp** (Q19). In financial and housing markets, equities reach **+0.29%** in Q1 and house prices peak at **+0.10%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.14% (higher RER = weaker home currency) (peak Q9), and the nominal effective exchange rate shows a nominal depreciation of -0.19% (lower NEER = weaker currency) (peak Q11).
 
-![Gov Debt](charts/CN_B.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_za.json`](records/irf_v6401_tariff_us_cn_25_za.json)
 
-![Gas Price](charts/CN_P_gas.png)
+### Japan (JP)
 
-[Q1–Q20 JSON for China](numbers/CN.json)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Japan (JP)** records a peak GDP deviation of **+0.06%** in **Q1** (trajectory: Q4 +0.06%, Q8 +0.04%, Q12 +0.04%, Q20 +0.04%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.03 pp**, while unemployment peaks at **-0.03 pp** (Q7). Policy rates peak at **-0.00 pp** (Q12), with the annualized real policy rate peaking at **+0.01 pp** (Q1) and 10-year government yields moving **+0.00 pp** (Q20). In financial and housing markets, equities reach **+0.18%** in Q2 and house prices peak at **+0.06%** in Q20. On the external side, the real exchange rate shows a real appreciation of -0.08% (lower RER = stronger home currency) (peak Q15), and the nominal effective exchange rate shows a nominal appreciation of +0.06% (higher NEER = stronger currency) (peak Q3).
 
-## US — United States
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_jp.json`](records/irf_v6401_tariff_us_cn_25_jp.json)
 
-The main impact of 25% US–China tariffs each way on the United States is a large drop in GDP of 0.33% by Q17. This is a model impulse response versus baseline, not a forecast. Equities soften 1.10% by Q16. The three-year CPI impulse is +1.19 percentage points.
+### Colombia (CO)
 
-Demand and trade. Private investment falls 1.34% by Q11; government debt falls 0.80% by Q10; the trade balance (net exports — this model does not split imports from exports) improves to +0.26% in Q1; household consumption falls 0.22% by Q18; government spending stays close to baseline.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Colombia (CO)** records a peak GDP deviation of **+0.04%** in **Q1** (trajectory: Q4 +0.04%, Q8 +0.03%, Q12 +0.03%, Q20 +0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.00 pp** (Q7). Policy rates peak at **-0.01 pp** (Q5), with the annualized real policy rate peaking at **-0.01 pp** (Q8) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.08%** in Q1 and house prices peak at **+0.05%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.13% (higher RER = weaker home currency) (peak Q16), and the nominal effective exchange rate shows a nominal depreciation of -0.28% (lower NEER = weaker currency) (peak Q16).
 
-Labour. Real wages rise 0.49% by Q17; employment falls 0.38% by Q20; unemployment rises by +0.23 percentage points in Q20.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_co.json`](records/irf_v6401_tariff_us_cn_25_co.json)
 
-Prices. Firms' marginal cost falls 0.20% by Q17; CPI inflation rises 0.14 percentage points by Q2; domestic inflation rises 0.10 percentage points by Q2.
+### Italy (IT)
 
-Policy rates and the government curve. Benchmark bond prices cheapen 3.37% by Q6; 5-year bond prices cheapen 1.40% by Q1; 10-year bond prices cheapen 1.02% by Q1; 2-year bond prices cheapen 0.89% by Q3; related moves also show up in 30-year bond prices, the local policy rate, 3-month government yields; the rest of the government curve moves less.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Italy (IT)** records a peak GDP deviation of **+0.04%** in **Q2** (trajectory: Q4 +0.04%, Q8 +0.04%, Q12 +0.03%, Q20 +0.03%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q9). Policy rates peak at **-0.01 pp** (Q8), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.08%** in Q3 and house prices peak at **+0.05%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.02%) (peak Q13), and the nominal effective exchange rate shows essentially flat (-0.01%) (peak Q14).
 
-Exchange rates. The NEER prints a trade-weighted appreciation (+0.74% in Q20); the real exchange rate shows a real appreciation (a stronger home currency), peaking at -0.70% in Q20.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_it.json`](records/irf_v6401_tariff_us_cn_25_it.json)
 
-Equities and risk. Equity prices fall 1.10% by Q16; Tobin's Q (the value of installed capital) falls 0.94% by Q11; the VIX (global equity-implied volatility) stays close to baseline.
+### Germany (DE)
 
-Housing and credit. House prices fall 0.41% by Q20; bank credit is close to unchanged.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Germany (DE)** records a peak GDP deviation of **+0.04%** in **Q2** (trajectory: Q4 +0.04%, Q8 +0.03%, Q12 +0.02%, Q20 +0.03%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.02 pp** (Q7). Policy rates peak at **-0.01 pp** (Q8), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.08%** in Q2 and house prices peak at **+0.04%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.02%) (peak Q5), and the nominal effective exchange rate shows essentially flat (-0.02%) (peak Q15).
 
-Commodities. Other published commodity prices stay within 3% of their baselines.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_de.json`](records/irf_v6401_tariff_us_cn_25_de.json)
 
-Sectors and capital. Services output falls 0.26% by Q17; manufacturing output rises 0.16% by Q20; the capital stock falls 0.11% by Q20.
+### Australia (AU)
 
-By Q20, GDP is still -0.32% from baseline.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Australia (AU)** records a peak GDP deviation of **+0.04%** in **Q1** (trajectory: Q4 +0.03%, Q8 +0.03%, Q12 +0.02%, Q20 +0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.01 pp**, while unemployment peaks at **-0.02 pp** (Q7). Policy rates peak at **+0.01 pp** (Q20), with the annualized real policy rate peaking at **+0.01 pp** (Q3) and 10-year government yields moving **+0.02 pp** (Q20). In financial and housing markets, equities reach **+0.10%** in Q1 and house prices peak at **+0.03%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.43% (higher RER = weaker home currency) (peak Q9), and the nominal effective exchange rate shows a nominal depreciation of -0.49% (lower NEER = weaker currency) (peak Q11).
 
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_au.json`](records/irf_v6401_tariff_us_cn_25_au.json)
 
-![GDP](charts/US_Y.png)
+### Sweden (SE)
 
-![CPI Inflation](charts/US_pi_cpi.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Sweden (SE)** records a peak GDP deviation of **+0.04%** in **Q1** (trajectory: Q4 +0.04%, Q8 +0.03%, Q12 +0.03%, Q20 +0.03%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.01 pp**, while unemployment peaks at **-0.02 pp** (Q9). Policy rates peak at **-0.01 pp** (Q6), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.11%** in Q1 and house prices peak at **+0.05%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.07% (higher RER = weaker home currency) (peak Q11), and the nominal effective exchange rate shows a nominal depreciation of -0.08% (lower NEER = weaker currency) (peak Q12).
 
-![Equity Index](charts/US_equity.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_se.json`](records/irf_v6401_tariff_us_cn_25_se.json)
 
-![Gold Price](charts/US_P_gold.png)
+### Brazil (BR)
 
-![Wheat Price](charts/US_P_wheat.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Brazil (BR)** records a peak GDP deviation of **+0.03%** in **Q1** (trajectory: Q4 +0.03%, Q8 +0.03%, Q12 +0.03%, Q20 +0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q10). Policy rates peak at **-0.02 pp** (Q5), with the annualized real policy rate peaking at **-0.01 pp** (Q6) and 10-year government yields moving **+0.01 pp** (Q15). In financial and housing markets, equities reach **+0.07%** in Q1 and house prices peak at **+0.05%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.10% (higher RER = weaker home currency) (peak Q15), and the nominal effective exchange rate shows a nominal depreciation of -0.21% (lower NEER = weaker currency) (peak Q15).
 
-![Food Price](charts/US_P_food.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_br.json`](records/irf_v6401_tariff_us_cn_25_br.json)
 
-![Copper Price](charts/US_P_copper.png)
+### India (IN)
 
-![Metals Price](charts/US_P_metals.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **India (IN)** records a peak GDP deviation of **+0.03%** in **Q16** (trajectory: Q4 +0.02%, Q8 +0.03%, Q12 +0.03%, Q20 +0.03%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.04 pp**, while unemployment peaks at **-0.00 pp** (Q18). Policy rates peak at **-0.02 pp** (Q5), with the annualized real policy rate peaking at **-0.01 pp** (Q8) and 10-year government yields moving **+0.01 pp** (Q17). In financial and housing markets, equities reach **+0.09%** in Q15 and house prices peak at **+0.05%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.01%) (peak Q2), and the nominal effective exchange rate shows essentially flat (-0.04%) (peak Q14).
 
-![Energy Price](charts/US_P_energy.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_in.json`](records/irf_v6401_tariff_us_cn_25_in.json)
 
-![VIX](charts/US_vix.png)
+### United Kingdom (UK)
 
-![Gas Price](charts/US_P_gas.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **United Kingdom (UK)** records a peak GDP deviation of **+0.03%** in **Q1** (trajectory: Q4 +0.03%, Q8 +0.01%, Q12 -0.00%, Q20 +0.01%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q5). Policy rates peak at **-0.00 pp** (Q15), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.00 pp** (Q20). In financial and housing markets, equities reach **+0.08%** in Q1 and house prices peak at **+0.02%** in Q8. On the external side, the real exchange rate shows nearly unchanged (-0.02%) (peak Q12), and the nominal effective exchange rate shows a nominal depreciation of -0.08% (lower NEER = weaker currency) (peak Q18).
 
-![Bond Price (7y)](charts/US_Q_B.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_uk.json`](records/irf_v6401_tariff_us_cn_25_uk.json)
 
-[Q1–Q20 JSON for United States](numbers/US.json)
+### Argentina (AR)
 
-## CA — Canada
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Argentina (AR)** records a peak GDP deviation of **+0.03%** in **Q15** (trajectory: Q4 +0.01%, Q8 +0.02%, Q12 +0.03%, Q20 +0.03%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q18). Policy rates peak at **-0.02 pp** (Q4), with the annualized real policy rate peaking at **-0.00 pp** (Q6) and 10-year government yields moving **+0.01 pp** (Q9). In financial and housing markets, equities reach **+0.04%** in Q13 and house prices peak at **+0.04%** in Q20. On the external side, the real exchange rate shows nearly unchanged (+0.04%) (peak Q15), and the nominal effective exchange rate shows a nominal depreciation of -0.09% (lower NEER = weaker currency) (peak Q15).
 
-The main impact of 25% US–China tariffs each way on Canada is a moderate rise in GDP of 0.19% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.48% by Q1.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_ar.json`](records/irf_v6401_tariff_us_cn_25_ar.json)
 
-Demand and trade. Private investment rises 0.50% by Q1; the trade balance (net exports — this model does not split imports from exports) improves to +0.25% in Q1; household consumption rises 0.11% by Q3; government spending, government debt stay close to baseline.
+### Norway (NO)
 
-Labour. Employment rises 0.17% by Q7; real wages rise 0.16% by Q20; unemployment eases by -0.09 percentage points in Q7.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Norway (NO)** records a peak GDP deviation of **-0.03%** in **Q15** (trajectory: Q4 -0.01%, Q8 -0.02%, Q12 -0.03%, Q20 -0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **+0.02 pp** (Q18). Policy rates peak at **-0.02 pp** (Q16), with the annualized real policy rate peaking at **-0.02 pp** (Q19) and 10-year government yields moving **-0.01 pp** (Q1). In financial and housing markets, equities reach **-0.06%** in Q15 and house prices peak at **-0.03%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.19% (higher RER = weaker home currency) (peak Q17), and the nominal effective exchange rate shows a nominal depreciation of -0.23% (lower NEER = weaker currency) (peak Q17).
 
-Prices. Firms' marginal cost rises 0.11% by Q1; CPI inflation, domestic inflation stay close to baseline.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_no.json`](records/irf_v6401_tariff_us_cn_25_no.json)
 
-Policy rates and the government curve. 30-year bond prices cheapen 0.70% by Q2; 10-year bond prices cheapen 0.41% by Q4; benchmark bond prices cheapen 0.37% by Q8; 5-year bond prices cheapen 0.23% by Q4; related moves also show up in 2-year bond prices, the local policy rate, 3-month government yields; the rest of the government curve barely moves.
+### Turkey (TR)
 
-Exchange rates. The home currency is weaker versus the dollar (+0.76% in Q18); the NEER prints a trade-weighted depreciation (-0.45% in Q17); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.09% in Q11.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Turkey (TR)** records a peak GDP deviation of **+0.03%** in **Q14** (trajectory: Q4 +0.01%, Q8 +0.02%, Q12 +0.03%, Q20 +0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q16). Policy rates peak at **-0.02 pp** (Q4), with the annualized real policy rate peaking at **-0.01 pp** (Q6) and 10-year government yields moving **+0.01 pp** (Q14). In financial and housing markets, equities reach **+0.05%** in Q13 and house prices peak at **+0.04%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.01%) (peak Q2), and the nominal effective exchange rate shows essentially flat (-0.03%) (peak Q13).
 
-Equities and risk. Equity prices rise 0.48% by Q1; Tobin's Q (the value of installed capital) rises 0.35% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_tr.json`](records/irf_v6401_tariff_us_cn_25_tr.json)
 
-Housing and credit. House prices rise 0.15% by Q20; bank credit is close to unchanged.
+### France (FR)
 
-Commodities. Other published commodity prices stay within 3% of their baselines.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **France (FR)** records a peak GDP deviation of **+0.03%** in **Q1** (trajectory: Q4 +0.02%, Q8 +0.02%, Q12 +0.01%, Q20 +0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q6). Policy rates peak at **-0.01 pp** (Q8), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.06%** in Q2 and house prices peak at **+0.03%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.01%) (peak Q4), and the nominal effective exchange rate shows essentially flat (-0.03%) (peak Q15).
 
-Sectors and capital. Services output rises 0.13% by Q1; manufacturing output, the capital stock stay close to baseline.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_fr.json`](records/irf_v6401_tariff_us_cn_25_fr.json)
 
-By Q20, GDP is still +0.07% from baseline.
+### Indonesia (ID)
 
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Indonesia (ID)** records a peak GDP deviation of **+0.03%** in **Q17** (trajectory: Q4 +0.02%, Q8 +0.02%, Q12 +0.02%, Q20 +0.03%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.03 pp**, while unemployment peaks at **-0.00 pp** (Q19). Policy rates peak at **-0.02 pp** (Q6), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.05%** in Q16 and house prices peak at **+0.04%** in Q20. On the external side, the real exchange rate shows nearly unchanged (+0.05%) (peak Q15), and the nominal effective exchange rate shows a nominal depreciation of -0.07% (lower NEER = weaker currency) (peak Q13).
 
-![GDP](charts/CA_Y.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_id.json`](records/irf_v6401_tariff_us_cn_25_id.json)
 
-![CPI Inflation](charts/CA_pi_cpi.png)
+### Nigeria (NG)
 
-![Equity Index](charts/CA_equity.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Nigeria (NG)** records a peak GDP deviation of **+0.02%** in **Q18** (trajectory: Q4 -0.00%, Q8 +0.01%, Q12 +0.01%, Q20 +0.02%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.06 pp**, while unemployment peaks at **-0.00 pp** (Q20). Policy rates peak at **-0.03 pp** (Q5), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q19). In financial and housing markets, equities reach **+0.03%** in Q16 and house prices peak at **+0.03%** in Q20. On the external side, the real exchange rate shows a real depreciation of +0.06% (higher RER = weaker home currency) (peak Q17), and the nominal effective exchange rate shows a nominal depreciation of -0.11% (lower NEER = weaker currency) (peak Q15).
 
-![Gold Price](charts/CA_P_gold.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_ng.json`](records/irf_v6401_tariff_us_cn_25_ng.json)
 
-![Wheat Price](charts/CA_P_wheat.png)
+### Russia (RU)
 
-![Food Price](charts/CA_P_food.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Russia (RU)** records a peak GDP deviation of **-0.02%** in **Q9** (trajectory: Q4 -0.01%, Q8 -0.02%, Q12 -0.02%, Q20 -0.00%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.04 pp**, while unemployment peaks at **+0.01 pp** (Q12). Policy rates peak at **-0.02 pp** (Q8), with the annualized real policy rate peaking at **-0.01 pp** (Q12) and 10-year government yields moving **-0.01 pp** (Q1). In financial and housing markets, equities reach **-0.02%** in Q9 and house prices peak at **-0.02%** in Q16. On the external side, the real exchange rate shows a real depreciation of +0.10% (higher RER = weaker home currency) (peak Q17), and the nominal effective exchange rate shows a nominal depreciation of -0.08% (lower NEER = weaker currency) (peak Q10).
 
-![Copper Price](charts/CA_P_copper.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_ru.json`](records/irf_v6401_tariff_us_cn_25_ru.json)
 
-![Metals Price](charts/CA_P_metals.png)
+### Netherlands (NL)
 
-![Energy Price](charts/CA_P_energy.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Netherlands (NL)** records a peak GDP deviation of **+0.02%** in **Q1** (trajectory: Q4 +0.01%, Q8 +0.00%, Q12 -0.00%, Q20 -0.00%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q5). Policy rates peak at **-0.01 pp** (Q8), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.05%** in Q1 and house prices peak at **+0.01%** in Q8. On the external side, the real exchange rate shows nearly unchanged (+0.03%) (peak Q17), and the nominal effective exchange rate shows a nominal depreciation of -0.11% (lower NEER = weaker currency) (peak Q17).
 
-![VIX](charts/CA_vix.png)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_nl.json`](records/irf_v6401_tariff_us_cn_25_nl.json)
 
-![Gas Price](charts/CA_P_gas.png)
+### Spain (ES)
 
-![vs USD](charts/CA_USD.png)
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Spain (ES)** records a peak GDP deviation of **+0.02%** in **Q2** (trajectory: Q4 +0.02%, Q8 +0.01%, Q12 +0.01%, Q20 +0.01%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q6). Policy rates peak at **-0.01 pp** (Q8), with the annualized real policy rate peaking at **+0.01 pp** (Q2) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.03%** in Q3 and house prices peak at **+0.02%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.01%) (peak Q4), and the nominal effective exchange rate shows essentially flat (-0.04%) (peak Q16).
 
-[Q1–Q20 JSON for Canada](numbers/CA.json)
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_es.json`](records/irf_v6401_tariff_us_cn_25_es.json)
 
-## MX — Mexico
+### Poland (PL)
 
-The main impact of 25% US–China tariffs each way on Mexico is a moderate rise in GDP of 0.19% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.34% by Q1.
+Under **US-China tariffs 25% each way** (model impulse responses vs. baseline, not a forecast), **Poland (PL)** records a peak GDP deviation of **+0.01%** in **Q20** (trajectory: Q4 +0.01%, Q8 +0.01%, Q12 +0.01%, Q20 +0.01%). Cumulative 3-year CPI inflation (`CPI_3yr_pp`, Q1–Q12 sum) shifts by **-0.02 pp**, while unemployment peaks at **-0.01 pp** (Q20). Policy rates peak at **-0.01 pp** (Q6), with the annualized real policy rate peaking at **+0.01 pp** (Q1) and 10-year government yields moving **+0.01 pp** (Q20). In financial and housing markets, equities reach **+0.03%** in Q4 and house prices peak at **+0.02%** in Q20. On the external side, the real exchange rate shows nearly unchanged (-0.02%) (peak Q4), and the nominal effective exchange rate shows essentially flat (+0.01%) (peak Q2).
 
-Demand and trade. Private investment rises 0.52% by Q1; the trade balance (net exports — this model does not split imports from exports) improves to +0.26% in Q1; government debt rises 0.24% by Q20; household consumption rises 0.11% by Q4; government spending stays close to baseline.
-
-Labour. Real wages rise 0.26% by Q20; employment rises 0.15% by Q11; unemployment stays close to baseline.
-
-Prices. Firms' marginal cost rises 0.11% by Q1; CPI inflation, domestic inflation stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.36% by Q3; 10-year bond prices cheapen 0.22% by Q20; 5-year bond prices cheapen 0.12% by Q20; benchmark bond prices cheapen 0.10% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.78% in Q19); the NEER prints a trade-weighted depreciation (-0.40% in Q17); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.09% in Q13.
-
-Equities and risk. Tobin's Q (the value of installed capital) rises 0.36% by Q1; equity prices rise 0.34% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.21% by Q17; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Services output rises 0.11% by Q1; manufacturing output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.09% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/MX_Y.png)
-
-![CPI Inflation](charts/MX_pi_cpi.png)
-
-![Equity Index](charts/MX_equity.png)
-
-![Gold Price](charts/MX_P_gold.png)
-
-![Wheat Price](charts/MX_P_wheat.png)
-
-![Food Price](charts/MX_P_food.png)
-
-![Copper Price](charts/MX_P_copper.png)
-
-![Metals Price](charts/MX_P_metals.png)
-
-![Energy Price](charts/MX_P_energy.png)
-
-![VIX](charts/MX_vix.png)
-
-![Gas Price](charts/MX_P_gas.png)
-
-![vs USD](charts/MX_USD.png)
-
-[Q1–Q20 JSON for Mexico](numbers/MX.json)
-
-## MY — Malaysia
-
-The main impact of 25% US–China tariffs each way on Malaysia is a moderate rise in GDP of 0.14% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.38% by Q1.
-
-Demand and trade. Private investment rises 0.39% by Q1; government debt rises 0.25% by Q20; the trade balance (net exports — this model does not split imports from exports) improves to +0.20% in Q1; household consumption rises 0.10% by Q3; government spending stays close to baseline.
-
-Labour. Real wages rise 0.19% by Q20; employment rises 0.12% by Q11; unemployment stays close to baseline.
-
-Prices. Firms' marginal cost rises 0.09% by Q1; CPI inflation, domestic inflation stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.42% by Q3; 10-year bond prices cheapen 0.25% by Q14; 5-year bond prices cheapen 0.14% by Q20; benchmark bond prices cheapen 0.12% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.70% in Q19); the NEER prints a trade-weighted depreciation (-0.08% in Q13); the real exchange rate stays close to baseline.
-
-Equities and risk. Equity prices rise 0.38% by Q1; Tobin's Q (the value of installed capital) rises 0.27% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.19% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Services output rises 0.08% by Q1; manufacturing output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.08% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/MY_Y.png)
-
-![CPI Inflation](charts/MY_pi_cpi.png)
-
-![Equity Index](charts/MY_equity.png)
-
-![Gold Price](charts/MY_P_gold.png)
-
-![Wheat Price](charts/MY_P_wheat.png)
-
-![Food Price](charts/MY_P_food.png)
-
-![Copper Price](charts/MY_P_copper.png)
-
-![Metals Price](charts/MY_P_metals.png)
-
-![Energy Price](charts/MY_P_energy.png)
-
-![VIX](charts/MY_vix.png)
-
-![Gas Price](charts/MY_P_gas.png)
-
-![vs USD](charts/MY_USD.png)
-
-[Q1–Q20 JSON for Malaysia](numbers/MY.json)
-
-## TH — Thailand
-
-The main impact of 25% US–China tariffs each way on Thailand is a moderate rise in GDP of 0.12% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.31% by Q1.
-
-Demand and trade. Private investment rises 0.34% by Q1; government debt rises 0.19% by Q20; the trade balance (net exports — this model does not split imports from exports) improves to +0.18% in Q1; household consumption, government spending stay close to baseline.
-
-Labour. Real wages rise 0.17% by Q20; employment rises 0.11% by Q10; unemployment stays close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.41% by Q4; 10-year bond prices cheapen 0.26% by Q18; 5-year bond prices cheapen 0.15% by Q20; benchmark bond prices cheapen 0.12% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.66% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices rise 0.31% by Q1; Tobin's Q (the value of installed capital) rises 0.24% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.17% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.08% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/TH_Y.png)
-
-![CPI Inflation](charts/TH_pi_cpi.png)
-
-![Equity Index](charts/TH_equity.png)
-
-![Gold Price](charts/TH_P_gold.png)
-
-![Wheat Price](charts/TH_P_wheat.png)
-
-![Food Price](charts/TH_P_food.png)
-
-![Copper Price](charts/TH_P_copper.png)
-
-![Metals Price](charts/TH_P_metals.png)
-
-![Energy Price](charts/TH_P_energy.png)
-
-![VIX](charts/TH_vix.png)
-
-![Gas Price](charts/TH_P_gas.png)
-
-![vs USD](charts/TH_USD.png)
-
-[Q1–Q20 JSON for Thailand](numbers/TH.json)
-
-## KR — South Korea
-
-The main impact of 25% US–China tariffs each way on South Korea is a moderate rise in GDP of 0.11% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.28% by Q1.
-
-Demand and trade. Private investment rises 0.30% by Q1; the trade balance (net exports — this model does not split imports from exports) improves to +0.18% in Q3; household consumption, government spending, government debt stay close to baseline.
-
-Labour. Real wages rise 0.15% by Q20; employment rises 0.09% by Q11; unemployment stays close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.35% by Q2; 10-year bond prices cheapen 0.23% by Q8; benchmark bond prices cheapen 0.14% by Q20; 5-year bond prices cheapen 0.13% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.60% in Q20); the real exchange rate shows a real appreciation (a stronger home currency), peaking at -0.10% in Q20; the nominal effective exchange rate (increase = trade-weighted appreciation) stays close to baseline.
-
-Equities and risk. Equity prices rise 0.28% by Q1; Tobin's Q (the value of installed capital) rises 0.21% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.12% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.06% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/KR_Y.png)
-
-![CPI Inflation](charts/KR_pi_cpi.png)
-
-![Equity Index](charts/KR_equity.png)
-
-![Gold Price](charts/KR_P_gold.png)
-
-![Wheat Price](charts/KR_P_wheat.png)
-
-![Food Price](charts/KR_P_food.png)
-
-![Copper Price](charts/KR_P_copper.png)
-
-![Metals Price](charts/KR_P_metals.png)
-
-![Energy Price](charts/KR_P_energy.png)
-
-![VIX](charts/KR_vix.png)
-
-![Gas Price](charts/KR_P_gas.png)
-
-![vs USD](charts/KR_USD.png)
-
-[Q1–Q20 JSON for South Korea](numbers/KR.json)
-
-## CL — Chile
-
-The main impact of 25% US–China tariffs each way on Chile is only a small rise in GDP of 0.10% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.23% by Q1.
-
-Demand and trade. Private investment rises 0.28% by Q1; the trade balance (net exports — this model does not split imports from exports) improves to +0.13% in Q1; government debt rises 0.09% by Q20; household consumption, government spending stay close to baseline.
-
-Labour. Real wages rise 0.14% by Q20; employment rises 0.09% by Q10; unemployment stays close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.23% by Q10; 10-year bond prices cheapen 0.16% by Q20; 5-year bond prices cheapen 0.09% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.84% in Q18); the NEER prints a trade-weighted depreciation (-0.27% in Q13); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.18% in Q8.
-
-Equities and risk. Equity prices rise 0.23% by Q1; Tobin's Q (the value of installed capital) rises 0.19% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.12% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.06% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/CL_Y.png)
-
-![CPI Inflation](charts/CL_pi_cpi.png)
-
-![Equity Index](charts/CL_equity.png)
-
-![Gold Price](charts/CL_P_gold.png)
-
-![Wheat Price](charts/CL_P_wheat.png)
-
-![Food Price](charts/CL_P_food.png)
-
-![Copper Price](charts/CL_P_copper.png)
-
-![Metals Price](charts/CL_P_metals.png)
-
-![Energy Price](charts/CL_P_energy.png)
-
-![VIX](charts/CL_vix.png)
-
-![Gas Price](charts/CL_P_gas.png)
-
-![vs USD](charts/CL_USD.png)
-
-[Q1–Q20 JSON for Chile](numbers/CL.json)
-
-## SA — Saudi Arabia
-
-The main impact of 25% US–China tariffs each way on Saudi Arabia is only a small drop in GDP of 0.10% by Q16. This is a model impulse response versus baseline, not a forecast. Equities soften 0.43% by Q15. The three-year CPI impulse is -0.14 percentage points.
-
-Demand and trade. Private investment falls 0.87% by Q8; government debt falls 0.15% by Q20; the trade balance (net exports — this model does not split imports from exports) softens to -0.10% in Q17; household consumption, government spending stay close to baseline.
-
-Labour. Real wages fall 0.13% by Q20; employment falls 0.10% by Q20; unemployment stays close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. Benchmark bond prices cheapen 2.56% by Q6; 5-year bond prices cheapen 1.40% by Q1; 10-year bond prices cheapen 1.02% by Q1; 2-year bond prices cheapen 0.89% by Q3; related moves also show up in 30-year bond prices, the local policy rate, 3-month government yields; the rest of the government curve moves less.
-
-Exchange rates. The real exchange rate shows a real appreciation (a stronger home currency), peaking at -0.38% in Q15; the home currency is weaker versus the dollar (+0.35% in Q20); the NEER prints a trade-weighted appreciation (+0.30% in Q15).
-
-Equities and risk. Tobin's Q (the value of installed capital) falls 0.61% by Q8; equity prices fall 0.43% by Q15; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices fall 0.18% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output rises 0.11% by Q15; services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still -0.08% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/SA_Y.png)
-
-![CPI Inflation](charts/SA_pi_cpi.png)
-
-![Equity Index](charts/SA_equity.png)
-
-![Gold Price](charts/SA_P_gold.png)
-
-![Wheat Price](charts/SA_P_wheat.png)
-
-![Food Price](charts/SA_P_food.png)
-
-![Copper Price](charts/SA_P_copper.png)
-
-![Metals Price](charts/SA_P_metals.png)
-
-![Energy Price](charts/SA_P_energy.png)
-
-![VIX](charts/SA_vix.png)
-
-![Gas Price](charts/SA_P_gas.png)
-
-![Bond Price (7y)](charts/SA_Q_B.png)
-
-[Q1–Q20 JSON for Saudi Arabia](numbers/SA.json)
-
-## CH — Switzerland
-
-The main impact of 25% US–China tariffs each way on Switzerland is only a small rise in GDP of 0.09% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.36% by Q1.
-
-Demand and trade. Private investment rises 0.25% by Q1; the trade balance (net exports — this model does not split imports from exports) improves to +0.11% in Q1; household consumption, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.26% by Q5; 10-year bond prices cheapen 0.16% by Q20; benchmark bond prices cheapen 0.11% by Q20; 5-year bond prices cheapen 0.09% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.65% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices rise 0.36% by Q1; Tobin's Q (the value of installed capital) rises 0.18% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.10% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.06% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/CH_Y.png)
-
-![CPI Inflation](charts/CH_pi_cpi.png)
-
-![Equity Index](charts/CH_equity.png)
-
-![Gold Price](charts/CH_P_gold.png)
-
-![Wheat Price](charts/CH_P_wheat.png)
-
-![Food Price](charts/CH_P_food.png)
-
-![Copper Price](charts/CH_P_copper.png)
-
-![Metals Price](charts/CH_P_metals.png)
-
-![Energy Price](charts/CH_P_energy.png)
-
-![VIX](charts/CH_vix.png)
-
-![Gas Price](charts/CH_P_gas.png)
-
-![vs USD](charts/CH_USD.png)
-
-[Q1–Q20 JSON for Switzerland](numbers/CH.json)
-
-## ZA — South Africa
-
-The main impact of 25% US–China tariffs each way on South Africa is only a small rise in GDP of 0.07% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.29% by Q1.
-
-Demand and trade. Private investment rises 0.21% by Q1; the trade balance (net exports — this model does not split imports from exports) improves to +0.10% in Q1; household consumption, government spending, government debt stay close to baseline.
-
-Labour. Real wages rise 0.11% by Q20; employment, unemployment stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.14% by Q14; 10-year bond prices cheapen 0.10% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.82% in Q19); the NEER prints a trade-weighted depreciation (-0.19% in Q11); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.14% in Q9.
-
-Equities and risk. Equity prices rise 0.29% by Q1; Tobin's Q (the value of installed capital) rises 0.15% by Q1; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices rise 0.10% by Q20; bank credit is close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.05% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/ZA_Y.png)
-
-![CPI Inflation](charts/ZA_pi_cpi.png)
-
-![Equity Index](charts/ZA_equity.png)
-
-![Gold Price](charts/ZA_P_gold.png)
-
-![Wheat Price](charts/ZA_P_wheat.png)
-
-![Food Price](charts/ZA_P_food.png)
-
-![Copper Price](charts/ZA_P_copper.png)
-
-![Metals Price](charts/ZA_P_metals.png)
-
-![Energy Price](charts/ZA_P_energy.png)
-
-![VIX](charts/ZA_vix.png)
-
-![Gas Price](charts/ZA_P_gas.png)
-
-![vs USD](charts/ZA_USD.png)
-
-[Q1–Q20 JSON for South Africa](numbers/ZA.json)
-
-## JP — Japan
-
-The main impact of 25% US–China tariffs each way on Japan is only a small rise in GDP of 0.06% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.18% by Q2.
-
-Demand and trade. Private investment rises 0.18% by Q2; the trade balance (net exports — this model does not split imports from exports) improves to +0.11% in Q5; household consumption, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. The rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.63% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices rise 0.18% by Q2; Tobin's Q (the value of installed capital) rises 0.13% by Q2; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.04% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/JP_Y.png)
-
-![CPI Inflation](charts/JP_pi_cpi.png)
-
-![Equity Index](charts/JP_equity.png)
-
-![Gold Price](charts/JP_P_gold.png)
-
-![Wheat Price](charts/JP_P_wheat.png)
-
-![Food Price](charts/JP_P_food.png)
-
-![Copper Price](charts/JP_P_copper.png)
-
-![Metals Price](charts/JP_P_metals.png)
-
-![Energy Price](charts/JP_P_energy.png)
-
-![VIX](charts/JP_vix.png)
-
-![Gas Price](charts/JP_P_gas.png)
-
-![vs USD](charts/JP_USD.png)
-
-[Q1–Q20 JSON for Japan](numbers/JP.json)
-
-## CO — Colombia
-
-The main impact of 25% US–China tariffs each way on Colombia is only a small rise in GDP of 0.04% by Q1. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Private investment rises 0.13% by Q3; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.11% by Q19; 10-year bond prices cheapen 0.09% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.82% in Q19); the NEER prints a trade-weighted depreciation (-0.28% in Q16); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.13% in Q16.
-
-Equities and risk. Tobin's Q (the value of installed capital) rises 0.09% by Q3; equity prices, the VIX (global equity-implied volatility) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.02% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/CO_Y.png)
-
-![CPI Inflation](charts/CO_pi_cpi.png)
-
-![Equity Index](charts/CO_equity.png)
-
-![Gold Price](charts/CO_P_gold.png)
-
-![Wheat Price](charts/CO_P_wheat.png)
-
-![Food Price](charts/CO_P_food.png)
-
-![Copper Price](charts/CO_P_copper.png)
-
-![Metals Price](charts/CO_P_metals.png)
-
-![Energy Price](charts/CO_P_energy.png)
-
-![VIX](charts/CO_vix.png)
-
-![Gas Price](charts/CO_P_gas.png)
-
-![vs USD](charts/CO_USD.png)
-
-[Q1–Q20 JSON for Colombia](numbers/CO.json)
-
-## IT — Italy
-
-The main impact of 25% US–China tariffs each way on Italy is only a small rise in GDP of 0.04% by Q2. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Private investment rises 0.12% by Q3; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. The rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.68% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Tobin's Q (the value of installed capital) rises 0.09% by Q3; equity prices, the VIX (global equity-implied volatility) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.03% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/IT_Y.png)
-
-![CPI Inflation](charts/IT_pi_cpi.png)
-
-![Equity Index](charts/IT_equity.png)
-
-![Gold Price](charts/IT_P_gold.png)
-
-![Wheat Price](charts/IT_P_wheat.png)
-
-![Food Price](charts/IT_P_food.png)
-
-![Copper Price](charts/IT_P_copper.png)
-
-![Metals Price](charts/IT_P_metals.png)
-
-![Energy Price](charts/IT_P_energy.png)
-
-![VIX](charts/IT_vix.png)
-
-![Gas Price](charts/IT_P_gas.png)
-
-![vs USD](charts/IT_USD.png)
-
-[Q1–Q20 JSON for Italy](numbers/IT.json)
-
-## AU — Australia
-
-The main impact of 25% US–China tariffs each way on Australia is only a small rise in GDP of 0.04% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.10% by Q1.
-
-Demand and trade. Private investment rises 0.11% by Q1; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.19% by Q7; 10-year bond prices cheapen 0.12% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+1.07% in Q17); the NEER prints a trade-weighted depreciation (-0.49% in Q11); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.43% in Q9.
-
-Equities and risk. Equity prices rise 0.10% by Q1; the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output falls 0.12% by Q9; services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.02% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/AU_Y.png)
-
-![CPI Inflation](charts/AU_pi_cpi.png)
-
-![Equity Index](charts/AU_equity.png)
-
-![Gold Price](charts/AU_P_gold.png)
-
-![Wheat Price](charts/AU_P_wheat.png)
-
-![Food Price](charts/AU_P_food.png)
-
-![Copper Price](charts/AU_P_copper.png)
-
-![Metals Price](charts/AU_P_metals.png)
-
-![Energy Price](charts/AU_P_energy.png)
-
-![VIX](charts/AU_vix.png)
-
-![Gas Price](charts/AU_P_gas.png)
-
-![vs USD](charts/AU_USD.png)
-
-[Q1–Q20 JSON for Australia](numbers/AU.json)
-
-## DE — Germany
-
-The main impact of 25% US–China tariffs each way on Germany is only a small rise in GDP of 0.04% by Q2. This is a model impulse response versus baseline, not a forecast. Equities firm 0.08% by Q2.
-
-Demand and trade. Private investment rises 0.12% by Q2; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. The rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.68% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Tobin's Q (the value of installed capital) rises 0.08% by Q2; equity prices rise 0.08% by Q2; the VIX (global equity-implied volatility) stays close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.03% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/DE_Y.png)
-
-![CPI Inflation](charts/DE_pi_cpi.png)
-
-![Equity Index](charts/DE_equity.png)
-
-![Gold Price](charts/DE_P_gold.png)
-
-![Wheat Price](charts/DE_P_wheat.png)
-
-![Food Price](charts/DE_P_food.png)
-
-![Copper Price](charts/DE_P_copper.png)
-
-![Metals Price](charts/DE_P_metals.png)
-
-![Energy Price](charts/DE_P_energy.png)
-
-![VIX](charts/DE_vix.png)
-
-![Gas Price](charts/DE_P_gas.png)
-
-![vs USD](charts/DE_USD.png)
-
-[Q1–Q20 JSON for Germany](numbers/DE.json)
-
-## SE — Sweden
-
-The main impact of 25% US–China tariffs each way on Sweden is only a small rise in GDP of 0.04% by Q1. This is a model impulse response versus baseline, not a forecast. Equities firm 0.11% by Q1.
-
-Demand and trade. Private investment rises 0.11% by Q2; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. The rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.76% in Q20); the NEER prints a trade-weighted depreciation (-0.08% in Q12); the real exchange rate stays close to baseline.
-
-Equities and risk. Equity prices rise 0.11% by Q1; the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.03% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/SE_Y.png)
-
-![CPI Inflation](charts/SE_pi_cpi.png)
-
-![Equity Index](charts/SE_equity.png)
-
-![Gold Price](charts/SE_P_gold.png)
-
-![Wheat Price](charts/SE_P_wheat.png)
-
-![Food Price](charts/SE_P_food.png)
-
-![Copper Price](charts/SE_P_copper.png)
-
-![Metals Price](charts/SE_P_metals.png)
-
-![Energy Price](charts/SE_P_energy.png)
-
-![VIX](charts/SE_vix.png)
-
-![Gas Price](charts/SE_P_gas.png)
-
-![vs USD](charts/SE_USD.png)
-
-[Q1–Q20 JSON for Sweden](numbers/SE.json)
-
-## BR — Brazil
-
-The main impact of 25% US–China tariffs each way on Brazil is only a small rise in GDP of 0.03% by Q1. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Private investment rises 0.11% by Q4; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 10-year bond prices cheapen 0.09% by Q17; 30-year bond prices cheapen 0.08% by Q16; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.79% in Q19); the NEER prints a trade-weighted depreciation (-0.21% in Q15); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.10% in Q15.
-
-Equities and risk. Equity prices, the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.02% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/BR_Y.png)
-
-![CPI Inflation](charts/BR_pi_cpi.png)
-
-![Equity Index](charts/BR_equity.png)
-
-![Gold Price](charts/BR_P_gold.png)
-
-![Wheat Price](charts/BR_P_wheat.png)
-
-![Food Price](charts/BR_P_food.png)
-
-![Copper Price](charts/BR_P_copper.png)
-
-![Metals Price](charts/BR_P_metals.png)
-
-![Energy Price](charts/BR_P_energy.png)
-
-![VIX](charts/BR_vix.png)
-
-![Gas Price](charts/BR_P_gas.png)
-
-![vs USD](charts/BR_USD.png)
-
-[Q1–Q20 JSON for Brazil](numbers/BR.json)
-
-## IN — India
-
-The main impact of 25% US–China tariffs each way on India is only a small rise in GDP of 0.03% by Q16. This is a model impulse response versus baseline, not a forecast. Equities firm 0.09% by Q15.
-
-Demand and trade. Private investment rises 0.11% by Q10; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. Benchmark bond prices rally 0.12% by Q5; 10-year bond prices cheapen 0.10% by Q18; 30-year bond prices cheapen 0.09% by Q17; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.71% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices rise 0.09% by Q15; the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.03% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/IN_Y.png)
-
-![CPI Inflation](charts/IN_pi_cpi.png)
-
-![Equity Index](charts/IN_equity.png)
-
-![Gold Price](charts/IN_P_gold.png)
-
-![Wheat Price](charts/IN_P_wheat.png)
-
-![Food Price](charts/IN_P_food.png)
-
-![Copper Price](charts/IN_P_copper.png)
-
-![Metals Price](charts/IN_P_metals.png)
-
-![Energy Price](charts/IN_P_energy.png)
-
-![VIX](charts/IN_vix.png)
-
-![Gas Price](charts/IN_P_gas.png)
-
-![vs USD](charts/IN_USD.png)
-
-[Q1–Q20 JSON for India](numbers/IN.json)
-
-## UK — United Kingdom
-
-The main impact of 25% US–China tariffs each way on the United Kingdom is only a small rise in GDP of 0.03% by Q1. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Private investment rises 0.09% by Q1; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. The rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.69% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices, the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-The GDP response has mostly faded by Q9 (Q20 is still +0.01%).
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/UK_Y.png)
-
-![CPI Inflation](charts/UK_pi_cpi.png)
-
-![Equity Index](charts/UK_equity.png)
-
-![Gold Price](charts/UK_P_gold.png)
-
-![Wheat Price](charts/UK_P_wheat.png)
-
-![Food Price](charts/UK_P_food.png)
-
-![Copper Price](charts/UK_P_copper.png)
-
-![Metals Price](charts/UK_P_metals.png)
-
-![Energy Price](charts/UK_P_energy.png)
-
-![VIX](charts/UK_vix.png)
-
-![Gas Price](charts/UK_P_gas.png)
-
-![vs USD](charts/UK_USD.png)
-
-[Q1–Q20 JSON for United Kingdom](numbers/UK.json)
-
-## AR — Argentina
-
-The main impact of 25% US–China tariffs each way on Argentina is a negligible rise in GDP of 0.03% by Q15. This is a model impulse response versus baseline, not a forecast. This has almost no impact on Argentina.
-
-![GDP](charts/AR_Y.png)
-
-![CPI Inflation](charts/AR_pi_cpi.png)
-
-![Equity Index](charts/AR_equity.png)
-
-![Gold Price](charts/AR_P_gold.png)
-
-![Wheat Price](charts/AR_P_wheat.png)
-
-![Food Price](charts/AR_P_food.png)
-
-![Copper Price](charts/AR_P_copper.png)
-
-![Metals Price](charts/AR_P_metals.png)
-
-![Energy Price](charts/AR_P_energy.png)
-
-![VIX](charts/AR_vix.png)
-
-![Gas Price](charts/AR_P_gas.png)
-
-![vs USD](charts/AR_USD.png)
-
-[Q1–Q20 JSON for Argentina](numbers/AR.json)
-
-## NO — Norway
-
-The main impact of 25% US–China tariffs each way on Norway is only a small drop in GDP of 0.03% by Q15. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Household consumption, private investment, the trade balance, government spending stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. Benchmark bond prices rally 0.12% by Q16; 10-year bond prices rally 0.08% by Q1; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.89% in Q20); the NEER prints a trade-weighted depreciation (-0.23% in Q17); the real exchange rate shows a real depreciation (a weaker, more competitive home currency), peaking at +0.19% in Q17.
-
-Equities and risk. Equity prices, the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still -0.02% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/NO_Y.png)
-
-![CPI Inflation](charts/NO_pi_cpi.png)
-
-![Equity Index](charts/NO_equity.png)
-
-![Gold Price](charts/NO_P_gold.png)
-
-![Wheat Price](charts/NO_P_wheat.png)
-
-![Food Price](charts/NO_P_food.png)
-
-![Copper Price](charts/NO_P_copper.png)
-
-![Metals Price](charts/NO_P_metals.png)
-
-![Energy Price](charts/NO_P_energy.png)
-
-![VIX](charts/NO_vix.png)
-
-![Gas Price](charts/NO_P_gas.png)
-
-![vs USD](charts/NO_USD.png)
-
-[Q1–Q20 JSON for Norway](numbers/NO.json)
-
-## TR — Turkey
-
-The main impact of 25% US–China tariffs each way on Turkey is a negligible rise in GDP of 0.03% by Q15. This is a model impulse response versus baseline, not a forecast. This has almost no impact on Turkey.
-
-![GDP](charts/TR_Y.png)
-
-![CPI Inflation](charts/TR_pi_cpi.png)
-
-![Equity Index](charts/TR_equity.png)
-
-![Gold Price](charts/TR_P_gold.png)
-
-![Wheat Price](charts/TR_P_wheat.png)
-
-![Food Price](charts/TR_P_food.png)
-
-![Copper Price](charts/TR_P_copper.png)
-
-![Metals Price](charts/TR_P_metals.png)
-
-![Energy Price](charts/TR_P_energy.png)
-
-![VIX](charts/TR_vix.png)
-
-![Gas Price](charts/TR_P_gas.png)
-
-![vs USD](charts/TR_USD.png)
-
-[Q1–Q20 JSON for Turkey](numbers/TR.json)
-
-## FR — France
-
-The main impact of 25% US–China tariffs each way on France is only a small rise in GDP of 0.03% by Q1. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Household consumption, private investment, the trade balance, government spending stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. The rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.69% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices, the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.02% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/FR_Y.png)
-
-![CPI Inflation](charts/FR_pi_cpi.png)
-
-![Equity Index](charts/FR_equity.png)
-
-![Gold Price](charts/FR_P_gold.png)
-
-![Wheat Price](charts/FR_P_wheat.png)
-
-![Food Price](charts/FR_P_food.png)
-
-![Copper Price](charts/FR_P_copper.png)
-
-![Metals Price](charts/FR_P_metals.png)
-
-![Energy Price](charts/FR_P_energy.png)
-
-![VIX](charts/FR_vix.png)
-
-![Gas Price](charts/FR_P_gas.png)
-
-![vs USD](charts/FR_USD.png)
-
-[Q1–Q20 JSON for France](numbers/FR.json)
-
-## ID — Indonesia
-
-The main impact of 25% US–China tariffs each way on Indonesia is only a small rise in GDP of 0.03% by Q18. This is a model impulse response versus baseline, not a forecast.
-
-Demand and trade. Private investment rises 0.09% by Q5; household consumption, the trade balance, government spending, government debt stay close to baseline.
-
-Labour. Employment, unemployment, real wages stay close to baseline.
-
-Prices. CPI inflation, domestic inflation, firms' marginal cost stay close to baseline.
-
-Policy rates and the government curve. 30-year bond prices cheapen 0.10% by Q19; 10-year bond prices cheapen 0.09% by Q20; the rest of the government curve barely moves.
-
-Exchange rates. The home currency is weaker versus the dollar (+0.74% in Q20); the real exchange rate, the nominal effective exchange rate (increase = trade-weighted appreciation) stay close to baseline.
-
-Equities and risk. Equity prices, the VIX (global equity-implied volatility), Tobin's Q (the value of installed capital) stay close to baseline.
-
-Housing and credit. House prices and bank credit are close to unchanged.
-
-Commodities. Other published commodity prices stay within 3% of their baselines.
-
-Sectors and capital. Manufacturing output, services output, the capital stock stay close to baseline.
-
-By Q20, GDP is still +0.03% from baseline.
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
-
-![GDP](charts/ID_Y.png)
-
-![CPI Inflation](charts/ID_pi_cpi.png)
-
-![Equity Index](charts/ID_equity.png)
-
-![Gold Price](charts/ID_P_gold.png)
-
-![Wheat Price](charts/ID_P_wheat.png)
-
-![Food Price](charts/ID_P_food.png)
-
-![Copper Price](charts/ID_P_copper.png)
-
-![Metals Price](charts/ID_P_metals.png)
-
-![Energy Price](charts/ID_P_energy.png)
-
-![VIX](charts/ID_vix.png)
-
-![Gas Price](charts/ID_P_gas.png)
-
-![vs USD](charts/ID_USD.png)
-
-[Q1–Q20 JSON for Indonesia](numbers/ID.json)
-
-## NG — Nigeria
-
-The main impact of 25% US–China tariffs each way on Nigeria is a negligible rise in GDP of 0.02% by Q18. This is a model impulse response versus baseline, not a forecast. The three-year CPI impulse is -0.06 percentage points. This has almost no impact on Nigeria.
-
-![GDP](charts/NG_Y.png)
-
-![CPI Inflation](charts/NG_pi_cpi.png)
-
-![Equity Index](charts/NG_equity.png)
-
-![Gold Price](charts/NG_P_gold.png)
-
-![Wheat Price](charts/NG_P_wheat.png)
-
-![Food Price](charts/NG_P_food.png)
-
-![Copper Price](charts/NG_P_copper.png)
-
-![Metals Price](charts/NG_P_metals.png)
-
-![Energy Price](charts/NG_P_energy.png)
-
-![VIX](charts/NG_vix.png)
-
-![Gas Price](charts/NG_P_gas.png)
-
-![vs USD](charts/NG_USD.png)
-
-[Q1–Q20 JSON for Nigeria](numbers/NG.json)
-
-## RU — Russia
-
-The main impact of 25% US–China tariffs each way on Russia is a negligible drop in GDP of 0.02% by Q9. This is a model impulse response versus baseline, not a forecast. This has almost no impact on Russia.
-
-![GDP](charts/RU_Y.png)
-
-![CPI Inflation](charts/RU_pi_cpi.png)
-
-![Equity Index](charts/RU_equity.png)
-
-![Gold Price](charts/RU_P_gold.png)
-
-![Wheat Price](charts/RU_P_wheat.png)
-
-![Food Price](charts/RU_P_food.png)
-
-![Copper Price](charts/RU_P_copper.png)
-
-![Metals Price](charts/RU_P_metals.png)
-
-![Energy Price](charts/RU_P_energy.png)
-
-![VIX](charts/RU_vix.png)
-
-![Gas Price](charts/RU_P_gas.png)
-
-![vs USD](charts/RU_USD.png)
-
-[Q1–Q20 JSON for Russia](numbers/RU.json)
-
-## NL — Netherlands
-
-The main impact of 25% US–China tariffs each way on the Netherlands is a negligible rise in GDP of 0.02% by Q1. This is a model impulse response versus baseline, not a forecast. This has almost no impact on the Netherlands.
-
-![GDP](charts/NL_Y.png)
-
-![CPI Inflation](charts/NL_pi_cpi.png)
-
-![Equity Index](charts/NL_equity.png)
-
-![Gold Price](charts/NL_P_gold.png)
-
-![Wheat Price](charts/NL_P_wheat.png)
-
-![Food Price](charts/NL_P_food.png)
-
-![Copper Price](charts/NL_P_copper.png)
-
-![Metals Price](charts/NL_P_metals.png)
-
-![Energy Price](charts/NL_P_energy.png)
-
-![VIX](charts/NL_vix.png)
-
-![Gas Price](charts/NL_P_gas.png)
-
-![vs USD](charts/NL_USD.png)
-
-[Q1–Q20 JSON for Netherlands](numbers/NL.json)
-
-## ES — Spain
-
-The main impact of 25% US–China tariffs each way on Spain is a negligible rise in GDP of 0.02% by Q2. This is a model impulse response versus baseline, not a forecast. This has almost no impact on Spain.
-
-![GDP](charts/ES_Y.png)
-
-![CPI Inflation](charts/ES_pi_cpi.png)
-
-![Equity Index](charts/ES_equity.png)
-
-![Gold Price](charts/ES_P_gold.png)
-
-![Wheat Price](charts/ES_P_wheat.png)
-
-![Food Price](charts/ES_P_food.png)
-
-![Copper Price](charts/ES_P_copper.png)
-
-![Metals Price](charts/ES_P_metals.png)
-
-![Energy Price](charts/ES_P_energy.png)
-
-![VIX](charts/ES_vix.png)
-
-![Gas Price](charts/ES_P_gas.png)
-
-![vs USD](charts/ES_USD.png)
-
-[Q1–Q20 JSON for Spain](numbers/ES.json)
-
-## PL — Poland
-
-The main impact of 25% US–China tariffs each way on Poland is a negligible rise in GDP of 0.01% by Q20. This is a model impulse response versus baseline, not a forecast. This has almost no impact on Poland.
-
-![GDP](charts/PL_Y.png)
-
-![CPI Inflation](charts/PL_pi_cpi.png)
-
-![Equity Index](charts/PL_equity.png)
-
-![Gold Price](charts/PL_P_gold.png)
-
-![Wheat Price](charts/PL_P_wheat.png)
-
-![Food Price](charts/PL_P_food.png)
-
-![Copper Price](charts/PL_P_copper.png)
-
-![Metals Price](charts/PL_P_metals.png)
-
-![Energy Price](charts/PL_P_energy.png)
-
-![VIX](charts/PL_vix.png)
-
-![Gas Price](charts/PL_P_gas.png)
-
-![vs USD](charts/PL_USD.png)
-
-[Q1–Q20 JSON for Poland](numbers/PL.json)
-
-
----
-
-These figures are model IRFs versus baseline, not forecasts and not financial advice.
+- JSON record: [`records/irf_v6401_tariff_us_cn_25_pl.json`](records/irf_v6401_tariff_us_cn_25_pl.json)
