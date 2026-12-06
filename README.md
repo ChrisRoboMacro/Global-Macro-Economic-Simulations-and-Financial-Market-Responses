@@ -1,5 +1,5 @@
 ---
-pretty_name: Global Macro Economic Simulations and Financial Market Responses (v1.1)
+pretty_name: Global Macro Economic Simulations and Financial Market Responses (v1.2 / Model v7.0)
 license: cc-by-4.0
 language:
   - en
@@ -22,12 +22,14 @@ tags:
   - multi-country
   - tool-use
   - sft
+  - rlvr
+  - grpo
   - question-answering
   - scenario-analysis
   - llm-training-data
 size_categories:
   - n<1K
-extra_gated_prompt: "This v1.1 10-simulation sample is free to use under CC BY 4.0, including for model training. Tell us who you are so we can share updates on the full 1,000- and 10,000-simulation packs."
+extra_gated_prompt: "This v1.2 (Global Macro Model v7.0) 10-simulation sample is free under CC BY 4.0, including for model training. Tell us who you are so we can share updates on the full 1,000- and 10,000-simulation packs."
 extra_gated_fields:
   Name: text
   Company: text
@@ -47,6 +49,12 @@ configs:
     path: sft_train.jsonl
   - split: eval
     path: sft_eval.jsonl
+- config_name: rlvr
+  data_files:
+  - split: train
+    path: rlvr_train.jsonl
+  - split: eval
+    path: rlvr_eval.jsonl
 - config_name: qa
   data_files:
   - split: train
@@ -57,30 +65,32 @@ configs:
   data_files:
   - split: train
     path: tool_use_examples.jsonl
+- config_name: model_registry
+  data_files:
+  - split: train
+    path: model_registry_pilot.jsonl
 ---
 
-# Global Macro Economic Simulations and Financial Market Responses — Version v1.1
+# Global Macro Economic Simulations and Financial Market Responses — Version v1.2 (Global Macro Model v7.0)
 
-**Version v1.1** (Engine: `Global_Macro_V6401` / contract `v6.401`, 47 series).
-**This listing is the free 10-simulation sample only (CC BY 4.0, training allowed).** Two licensed training packs — **1,000 simulations** and **10,000 simulations** — are available for exclusive sale to one AI lab. Same schema, full 12-family single + stacked shock coverage.
+**Generated natively by Global Macro Model v7.0** (`global_macro_v7`, training-native architecture, 47 series).
+**This listing is the free 10-simulation sample only (CC BY 4.0, training allowed).** Two licensed training packs — **1,000 simulations** (LoRA / mid-size SFT sweet spot) and **10,000 simulations** (frontier mid-training + GRPO/RLVR verifier bank) — are available for exclusive sale to one AI lab.
 
 **Contact Chris:** [chris@robomacro.com](mailto:chris@robomacro.com)
 
-- **Web reports & training records side by side:** [https://robomacro.com/GlobalMacroTrainingDataset/](https://robomacro.com/GlobalMacroTrainingDataset/)
+- **Web reports & training records:** [https://robomacro.com/GlobalMacroTrainingDataset/index.html](https://robomacro.com/GlobalMacroTrainingDataset/index.html)
 - **Hugging Face:** [https://huggingface.co/datasets/robomacro/global-macro-economic-simulations](https://huggingface.co/datasets/robomacro/global-macro-economic-simulations)
 - **GitHub:** [https://github.com/ChrisRoboMacro/Global-Macro-Economic-Simulations-and-Financial-Market-Responses](https://github.com/ChrisRoboMacro/Global-Macro-Economic-Simulations-and-Financial-Market-Responses)
 
-## What's New in Version v1.1
+## What's New in Version v1.2 (Global Macro Model v7.0)
 
-1. **Upgraded to `Global_Macro_V6401` (47 series):** Adds `y7` and `debt_gdp`, target-path shocks (labeled rate/oil/VIX/housing targets are actually delivered), fixed Poland government debt (`B`), fixed gold calibration (`P_gold`), and fixed US bilateral `USD` (`0.0` n/a instead of copying US NEER).
-2. **True Annualized Real Policy Rate (`r`):** Exported as `r = i - 4 * pi_cpi` (`pp_dev`, annualized) rather than the internal quarterly nominal rate.
-3. **Fixed `shock.held_fixed` Schema:** Always includes `monetary: {}` when monetary policy is not an active shock (consistent 11 held-fixed keys on single-family shocks).
-4. **Fixed `train_qa.jsonl` & `eval_qa.jsonl`:** Every question is now self-contained with full scenario name, active ShockSpec JSON, `shock_id`, and globally unique `record_id` — zero conflicting answers and zero cross-split question collisions.
-5. **Rebuilt `tool_use_examples.jsonl` (44 traces):** Native OpenAI/Qwen4 `messages` + `tools` multi-turn format across all 8 train shocks with explicit `countries` arguments, grounded tool observations, complete final `assistant` answers, plus 4 unsupported-lever refusal traces (`DXY`, `gold`, `unemployment`, `GDP target`).
-6. **NEW Ready-to-Train SFT Splits (`sft_train.jsonl` / `sft_eval.jsonl`):** Clean ChatML/Qwen4 `messages` format covering 4 tasks (`irf_core_predict` at compact 2-decimal precision on 15 non-redundant core series, `cross_country_compare`, `tool_use`, and `shock_parse`) ready for Unsloth / TRL / Axolotl / MS-SWIFT with assistant-only loss masking.
-7. **Transparent `UNITS.md`:** Explicitly documents frozen signs (`RER` vs `NEER` vs `USD`), derived bond-price durations, `lending_spread` floor, levels vs deviations, and shock-ramp profiles.
+1. **Native Model v7.0 Engine (`global_macro_v7`):** Built from the ground up to emit LLM-ready SFT, QA, Tool-Use, and GRPO/RLVR training splits directly from every simulation solve.
+2. **Genuine Structural Domestic Inflation (`pi`):** Preserves true structural Phillips-curve domestic inflation from the solver's price stack (95%+ distinct from the legacy `0.70 * pi_cpi` proxy), allowing models to learn headline energy/tariff pass-through vs. core domestic second-round inflation.
+3. **True Annualized Real Policy Rate (`r = i - 4 * pi_cpi`):** Computed natively in Model v7 alongside 47 complete Q1–Q20 series, target-path shocks, fixed Poland `B`, fixed Gold `P_gold`, fixed US `USD = 0.0`, and complete 12-lever `held_fixed`.
+4. **NEW Native GRPO / RLVR Splits (`rlvr_train.jsonl` / `rlvr_eval.jsonl`):** Ready-to-run verifiable prompt + ground-truth target bundles for deterministic reinforcement learning (`TRL GRPOTrainer` / Unsloth GRPO).
+5. **NEW Pilot RAG Model Registry (`model_registry_pilot.jsonl`) + Multi-Model Orchestration Trajectories:** 20 standardized econometric Model Cards (`FEER`, `BEER`, `NATREX`, `PPP`, `UIP/Carry`, `Taylor Rule`, `HLW r*`, `Nelson-Siegel`, `Sovereign DSA`, `LPPL`, etc.) plus worked multi-turn `search_model_registry` → `run_econometric_model` → divergence-reconciliation SFT traces included in `sft_train.jsonl` / `sft_eval.jsonl`.
 
-## The Ten Sample Simulations
+## The Ten Sample Simulations (Model v7.0)
 
 | Split | Simulation | Training records | Human-readable report | Largest GDP move |
 |---|---|---|---|---|
@@ -97,21 +107,22 @@ configs:
 
 ## Dataset Files
 
-| File | Config | Split | Rows | Description |
+| File | HF Config | Split | Rows | Description |
 |---|---|---|---:|---|
 | `train.jsonl` | `default` | train | 240 | Full 47-series Layer A records (8 shocks × 30 countries, Q1–Q20) |
 | `eval.jsonl` | `default` | eval | 60 | Full 47-series Layer A records (2 OOD shocks × 30 countries, Q1–Q20) |
-| `sft_train.jsonl` | `sft` | train | 376 | Ready-to-train Qwen4/ChatML multi-task `messages` SFT split |
-| `sft_eval.jsonl` | `sft` | eval | 92 | Held-out Qwen4/ChatML multi-task `messages` eval split |
-| `train_qa.jsonl` | `qa` | train | 280 | Shock-grounded, unambiguous QA pairs (35 per train shock) |
-| `eval_qa.jsonl` | `qa` | eval | 70 | Shock-grounded, unambiguous QA pairs (35 per eval shock) |
-| `tool_use_examples.jsonl` | `tool_use` | train | 44 | Native `messages` + `tools` multi-turn tool-use + refusal traces |
-| `UNITS.md` | — | — | — | Complete 47-series unit, sign, duration, and shock-path reference |
-| `catalog.json` | — | — | 10 | Active treatments for the 10 sample simulations |
-| `MANIFEST.json` | — | — | — | Version v1.1 build metadata and row counts |
+| `sft_train.jsonl` | `sft` | train | 380 | Ready-to-train Qwen4/ChatML multi-task `messages` SFT split (16 core series + comparisons + tool-use + RAG model orchestration) |
+| `sft_eval.jsonl` | `sft` | eval | 93 | Held-out Qwen4/ChatML multi-task `messages` eval split |
+| `rlvr_train.jsonl` | `rlvr` | train | 268 | Native GRPO / RLVR verifiable prompt + ground-truth targets |
+| `rlvr_eval.jsonl` | `rlvr` | eval | 66 | Held-out GRPO / RLVR evaluation verifier targets |
+| `train_qa.jsonl` | `qa` | train | 280 | Shock-grounded, globally unique QA pairs (0 conflicts) |
+| `eval_qa.jsonl` | `qa` | eval | 70 | Held-out shock-grounded QA pairs (0 train collisions) |
+| `tool_use_examples.jsonl` | `tool_use` | train | 44 | Native OpenAI/Qwen4 `messages` + `tools` multi-turn + refusal traces |
+| `model_registry_pilot.jsonl` | `model_registry` | train | 20 | Pilot RAG Model Cards (FEER, BEER, Taylor, DSA, LPPL, etc.) |
+| `UNITS.md` | — | — | — | Complete 47-series unit, sign, duration, and v7 target-path reference |
 
-**The model is not included.** There is no solver, no weights, and no coupler in this repository. Paths are impulse responses versus a model baseline, not forecasts and not investment advice.
+**The model is not included.** Paths are impulse responses versus a model baseline, not forecasts and not investment advice.
 
 ## License
 
-This 10-simulation v1.1 sample is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may use it for anything, including training and fine-tuning models, with credit to RoboMacro (robomacro.com). See `LICENSE.md`. The 1,000- and 10,000-simulation packs are licensed separately.
+Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (training allowed with attribution to RoboMacro). See `LICENSE.md`.
