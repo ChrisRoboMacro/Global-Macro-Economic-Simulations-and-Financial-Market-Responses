@@ -1,7 +1,9 @@
 {
-  "engine": "global_macro_v7",
-  "contract": "v7.0",
-  "dataset_version": "v7.0",
+  "engine": "global_macro_v8.0",
+  "contract": "v8.0",
+  "dataset_version": "v8.0",
+  "mode": "model",
+  "live_baseline": null,
   "n_shocks": 10,
   "n_series": 47,
   "n_core_sft_series": 16,
@@ -19,65 +21,98 @@
   "solve_meta": [
     {
       "shock_id": "us_hike_200",
-      "iterations": 18,
-      "final_residual": 6.450623697233007e-06,
-      "solve_time_s": 2.521
+      "mode": "model",
+      "live_baseline": null,
+      "iterations": 19,
+      "final_residual": 9.467950740244635e-06,
+      "solve_time_s": 3.349
     },
     {
-      "shock_id": "us_cut_200",
-      "iterations": 18,
-      "final_residual": 6.437259407130619e-06,
-      "solve_time_s": 2.574
-    },
-    {
-      "shock_id": "oil_200",
-      "iterations": 28,
-      "final_residual": 9.63051403196142e-06,
-      "solve_time_s": 3.646
-    },
-    {
-      "shock_id": "oil_50",
+      "shock_id": "ecb_cut_100",
+      "mode": "model",
+      "live_baseline": null,
       "iterations": 9,
-      "final_residual": 8.009127572831867e-06,
-      "solve_time_s": 1.354
+      "final_residual": 9.33462356257392e-06,
+      "solve_time_s": 1.606
     },
     {
-      "shock_id": "metals_cut_20",
+      "shock_id": "oil_160",
+      "mode": "model",
+      "live_baseline": null,
+      "iterations": 24,
+      "final_residual": 9.171579506798543e-06,
+      "solve_time_s": 4.107
+    },
+    {
+      "shock_id": "ai_capex_us_3pct",
+      "mode": "model",
+      "live_baseline": null,
+      "iterations": 25,
+      "final_residual": 7.598890884509885e-06,
+      "solve_time_s": 4.111
+    },
+    {
+      "shock_id": "qe_us_8pct",
+      "mode": "model",
+      "live_baseline": null,
       "iterations": 7,
-      "final_residual": 7.44209552134466e-06,
-      "solve_time_s": 1.139
+      "final_residual": 6.591647780770449e-06,
+      "solve_time_s": 1.268
     },
     {
       "shock_id": "uk_housing_25",
+      "mode": "model",
+      "live_baseline": null,
       "iterations": 10,
-      "final_residual": 5.62583484800365e-06,
-      "solve_time_s": 1.493
+      "final_residual": 5.6234424754040375e-06,
+      "solve_time_s": 1.809
     },
     {
-      "shock_id": "vix_80",
-      "iterations": 12,
-      "final_residual": 5.5349874077135e-06,
-      "solve_time_s": 1.807
+      "shock_id": "vix_60",
+      "mode": "model",
+      "live_baseline": null,
+      "iterations": 11,
+      "final_residual": 6.6463790509628355e-06,
+      "solve_time_s": 2.058
     },
     {
-      "shock_id": "risk_250",
-      "iterations": 17,
-      "final_residual": 9.158299954343234e-06,
-      "solve_time_s": 2.209
+      "shock_id": "supply_chain_3sd",
+      "mode": "model",
+      "live_baseline": null,
+      "iterations": 20,
+      "final_residual": 8.897576562738063e-06,
+      "solve_time_s": 3.19
     },
     {
       "shock_id": "tariff_us_cn_25",
+      "mode": "model",
+      "live_baseline": null,
       "iterations": 9,
-      "final_residual": 3.5981078183250706e-06,
-      "solve_time_s": 1.349
+      "final_residual": 3.583299135812186e-06,
+      "solve_time_s": 1.607
     },
     {
-      "shock_id": "oil180_us150",
-      "iterations": 23,
-      "final_residual": 6.5429547765529644e-06,
-      "solve_time_s": 2.539
+      "shock_id": "oil160_us150",
+      "mode": "model",
+      "live_baseline": null,
+      "iterations": 21,
+      "final_residual": 9.17240912970364e-06,
+      "solve_time_s": 2.927
     }
   ],
-  "sample_version": "v1.2",
-  "n_pilot_registry_models": 20
+  "sample_version": "v2.0",
+  "n_pilot_registry_models": 20,
+  "parquet_rows": 6000,
+  "live_counts": {
+    "train_layer_a": 240,
+    "eval_layer_a": 60,
+    "train_qa": 280,
+    "eval_qa": 70,
+    "tool_use": 40,
+    "sft_train": 600,
+    "sft_eval": 150,
+    "rlvr_train": 496,
+    "rlvr_eval": 124
+  },
+  "brochure_pdf": "Global_Macro_Model_v8_Brochure.pdf"
 }

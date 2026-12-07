@@ -1,24 +1,25 @@
-# Units & Conventions (Sample v1.2 / Global Macro Model v7.0)
+# Units & Conventions (Sample v2.0 / Global Macro Model v8.0)
 
-Generated natively by **Global Macro Model v7.0** (`global_macro_v7`). Paths are impulse responses versus model baseline, not forecasts and not market data. The solver is not included.
+Generated natively by **Global Macro Model v8.0** (`global_macro_v8.0`). Model-Mode paths are impulse responses versus steady-state baseline; Live-Mode splits anchor shocks to real-world macroeconomic starting conditions. Neither constitutes investment advice. The proprietary solver is not included.
 
-## Frozen Signs & Model v7 Definitions
+## Frozen Signs & Model v8.0 Definitions
 
 - **`RER`** (Real exchange rate): **increase = real depreciation** (home currency weaker, more competitive); **decrease = real appreciation**.
 - **`NEER`** (Nominal effective exchange rate): **BIS sign — increase = nominal appreciation** (home currency stronger); opposite sign from `RER`.
-- **`USD`** (Bilateral vs USD): `RER_i - RER_US` (**increase = home weaker vs USD**). Identically `0.0` for `US` (n/a).
-- **`pi`** (Domestic Inflation): **Genuine structural domestic Phillips-curve inflation** from `_price_stack` (quarterly `pp_dev`), distinct from headline `pi_cpi` which adds import, tariff, energy, and rent pass-through. *(Upgraded natively in Model v7.0; v6.4/v6.401 exported a `0.70 * pi_cpi` proxy.)*
-- **`r`** (Real Policy Rate): **Annualized ex-post real policy rate deviation** (`r = i - 4 * pi_cpi`, `pp_dev`), computed natively by Model v7.0.
-- **`CPI_3yr_pp`**: sum of quarterly `pi_cpi` over Q1–Q12 (percentage points).
+- **`USD`** (Bilateral vs USD): **increase = home currency weaker vs USD**. Identically `0.0` for `US`.
+- **`pi`** (Domestic Inflation): **Genuine structural domestic Phillips-curve inflation** (quarterly `pp_dev`), distinct from headline `pi_cpi` which incorporates import, tariff, energy, and housing pass-through.
+- **`r`** (Real Policy Rate): **Annualized ex-post real policy rate deviation** (`r = i - 4 * pi_cpi`, `pp_dev`).
+- **`CPI_3yr_pp`**: cumulative quarterly `pi_cpi` over Q1–Q12 (percentage points).
 - **`lending_spread`**: non-negative credit-spread deviation (`>= 0` floor).
+- **Euro Area Monetary Union (`EA`):** `DE`, `FR`, `IT`, `ES`, and `NL` share a unified ECB policy rate (`i`) and identical nominal `USD` bilateral exchange rate, while retaining country-specific inflation differentials, real exchange rates, fiscal balances, and sovereign spreads.
+- **Exact National-Accounts Closure:** Real expenditure components (`C`, `I`, `G`, `NX`) reconcile identically to real GDP (`Y`) at every country and quarter.
 - **Country codes**: `UK` = United Kingdom (equivalent to ISO 3166-1 alpha-2 `GB`).
 
-## Derived Post-Processing Identities
+## Core Output Structure
 
-- **Tenor bond prices** (`Q_B_*`, `pct_dev_from_baseline`): modified-duration approximation `ΔP/P ≈ -D × Δy` (with crisis clips):
-  - `Q_B_3m = -0.25 * y3m`, `Q_B_2y = -1.90 * y2`, `Q_B_5y = -4.50 * y5`, `Q_B = -6.20 * y7`, `Q_B_10y = -8.20 * y10`, `Q_B_30y = -18.0 * y30`.
-- **Global series (8)**: `vix`, `P_energy`, `P_metals`, `P_food`, `P_gas`, `P_copper`, `P_wheat`, `P_gold` are identical across all 30 countries per simulation and are reported in **levels**.
-- **Compact SFT / RLVR Target Set (16 Core Series):** `sft_*.jsonl` and `rlvr_*.jsonl` target `Y, C, I, N, unemployment, pi_cpi, pi, i, r, y2, y10, equity, P_H, RER, NEER, B` at 2-decimal precision over Q1, Q4, Q8, Q12, Q20 (eliminating deterministic duration-multiple bloat).
+- **Global series (8):** `vix`, `P_energy`, `P_metals`, `P_food`, `P_gas`, `P_copper`, `P_wheat`, `P_gold` are shared across all 30 countries per simulation and reported in **levels**.
+- **Compact SFT / RLVR Target Set (16 Core Series):** `sft_*.jsonl` and `rlvr_*.jsonl` target `Y, C, I, N, unemployment, pi_cpi, pi, i, r, y2, y10, equity, P_H, RER, NEER, B` at 2-decimal precision over Q1, Q4, Q8, Q12, Q20.
+- **Live-Mode Conditional Tasks (`live_sft_*.jsonl` / `live_rlvr_*.jsonl`):** Condition shocks on real-world starting levels (policy rate, CPI, unemployment, yields, spreads, FX, commodities) and score both anchored forecast levels and net impulse deltas.
 
 ## Series (47)
 
@@ -72,21 +73,26 @@ Generated natively by **Global Macro Model v7.0** (`global_macro_v7`). Paths are
 | `P_gold` | Gold Price | `USD/oz (level)` | structural |
 | `debt_gdp` | Debt-to-GDP Ratio Deviation | `pp_dev` | structural |
 
-## Shock Inputs (Active Treatment Only; Model v7 Target-Path Compiler)
+## Supported Structural Shock Families (17)
 
-| Field | Unit | Neutral / Held Fixed | v7 Path Profile |
+| Field | Unit | Neutral / Held Fixed | Economic Profile |
 |---|---|---|---|
-| `monetary` | bp deviation by ISO2 | `{}` | Ramp Q1–Q4, hold Q4–Q8, decay `0.85^(q-7)` |
-| `oil` | USD/bbl level | `80.0` | Hold Q1–Q4 at target, decay excess `0.90^(q-3)` |
-| `metals` | supply fraction | `0.0` | AR(1) supply disruption |
-| `housing` | fraction by ISO2 | `{}` | Ramp Q1–Q6, hold Q6–Q7, decay `0.92^(q-6)` |
-| `fiscal` | GDP fraction by ISO2 | `{}` | Ramp Q1–Q4, decay from Q9 |
-| `tfp` | fraction by ISO2 | `{}` | 12Q ramp |
-| `risk_premium` | bp | `0.0` | Global risk-aversion impulse |
-| `vix` | index level | `15.0` (active if `> 16`) | Peak at target Q1, decay `exp(-0.25*t)` |
-| `bank_equity` | fraction by ISO2 | `{}` | Banking capital shock |
-| `equity` | fraction by ISO2 | `{}` | Valuation shock decaying `0.88^t` |
-| `sovereign_spread` | bp by ISO2 | `{}` | Decay `0.97^t` |
-| `bilateral_tariffs` | list of `{origin, target, rate}` (0–0.60) | `[]` | Persistent bilateral tariff wedge |
+| `monetary` | bp deviation by ISO2 (or `EA`/`ECB`) | `{}` | Gradual policy ramp, hold, and mean reversion |
+| `oil` | USD/bbl level | `80.0` | Sustained energy shock with endogenous producer supply response |
+| `metals` | supply fraction | `0.0` | Persistent industrial metals supply disruption |
+| `housing` | fraction by ISO2 | `{}` | Multi-quarter housing valuation cycle & collateral channel |
+| `fiscal` | GDP fraction by ISO2 | `{}` | Multi-quarter fiscal impulse and gradual consolidation |
+| `tfp` | fraction by ISO2 | `{}` | Persistent total factor productivity shift |
+| `risk_premium` | bp | `0.0` | Global risk-aversion and financial-conditions tightening |
+| `vix` | index level | `15.0` | Volatility spike with safe-haven flight-to-quality vs EM risk-off |
+| `bank_equity` | fraction by ISO2 | `{}` | Banking capital impairment and nonlinear credit crunch |
+| `equity` | fraction by ISO2 | `{}` | Equity valuation shock and wealth / Tobin-Q channel |
+| `sovereign_spread` | bp by ISO2 | `{}` | Sovereign risk widening and sovereign-bank nexus |
+| `bilateral_tariffs` | list of `{origin, target, rate}` | `[]` | Persistent bilateral trade tariff wedge |
+| `ai_capex` | GDP investment fraction by ISO2 | `{}` | **NEW v8.0:** AI / data-center investment boom with lagged productivity & power/metals demand |
+| `qe_qt` | CB balance sheet / GDP fraction | `{}` | **NEW v8.0:** Preferred-habitat duration supply / term-premia shift |
+| `labor_supply` | labor force fraction by ISO2 | `{}` | **NEW v8.0:** Disinflationary potential-output & labor-force expansion/contraction |
+| `supply_chain` | GSCPI std. deviations | `0.0` | **NEW v8.0:** Global shipping & bottleneck cost-push stagflation shock |
+| `carbon_tax` | USD / ton CO2 by ISO2 | `{}` | **NEW v8.0:** Energy-cost transition and green-investment reallocation shock |
 
-There is **no** `DXY`, `gold`, `unemployment`, or `GDP-target` input lever (the v7 compiler rejects them explicitly).
+Invalid endogenous target levers (`DXY`, `gold`, `unemployment`, `GDP-target`) are rejected explicitly by the shock compiler.

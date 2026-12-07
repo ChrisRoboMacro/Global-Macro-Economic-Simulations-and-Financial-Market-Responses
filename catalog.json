@@ -10,37 +10,41 @@
     }
   },
   {
-    "id": "us_cut_200",
+    "id": "ecb_cut_100",
     "split": "train",
-    "name": "US policy rate -200bp",
+    "name": "Euro Area (ECB) policy rate -100bp",
     "active": {
       "monetary": {
-        "US": -200.0
+        "EA": -100.0
       }
     }
   },
   {
-    "id": "oil_200",
+    "id": "oil_160",
     "split": "train",
-    "name": "Oil $200/bbl",
+    "name": "Oil $160/bbl",
     "active": {
-      "oil": 200.0
+      "oil": 160.0
     }
   },
   {
-    "id": "oil_50",
+    "id": "ai_capex_us_3pct",
     "split": "train",
-    "name": "Oil $50/bbl",
+    "name": "US AI & Data-Center Capex +3% GDP",
     "active": {
-      "oil": 50.0
+      "ai_capex": {
+        "US": 0.03
+      }
     }
   },
   {
-    "id": "metals_cut_20",
+    "id": "qe_us_8pct",
     "split": "train",
-    "name": "Metals supply -20%",
+    "name": "US Quantitative Easing +8% GDP",
     "active": {
-      "metals": -0.2
+      "qe_qt": {
+        "US": 0.08
+      }
     }
   },
   {
@@ -54,25 +58,25 @@
     }
   },
   {
-    "id": "vix_80",
+    "id": "vix_60",
     "split": "train",
-    "name": "VIX 80",
+    "name": "Global Volatility Surge VIX 60",
     "active": {
-      "vix": 80.0
+      "vix": 60.0
     }
   },
   {
-    "id": "risk_250",
+    "id": "supply_chain_3sd",
     "split": "train",
-    "name": "Risk premium +250bp",
+    "name": "Global Supply-Chain Stress +3.0 SD",
     "active": {
-      "risk_premium": 250.0
+      "supply_chain": 3.0
     }
   },
   {
     "id": "tariff_us_cn_25",
     "split": "eval",
-    "name": "US-China tariffs 25% each way",
+    "name": "US-China reciprocal tariffs 25%",
     "active": {
       "bilateral_tariffs": [
         {
@@ -89,14 +93,14 @@
     }
   },
   {
-    "id": "oil180_us150",
+    "id": "oil160_us150",
     "split": "eval",
-    "name": "Oil $180 and US +150bp",
+    "name": "Oil $160 and US +150bp",
     "active": {
       "monetary": {
         "US": 150.0
       },
-      "oil": 180.0
+      "oil": 160.0
     }
   }
 ]
