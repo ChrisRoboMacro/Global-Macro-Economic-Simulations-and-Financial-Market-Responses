@@ -100,7 +100,7 @@
       "solve_time_s": 2.927
     }
   ],
-  "sample_version": "v2.0",
+  "sample_version": "v2.1",
   "n_pilot_registry_models": 20,
   "parquet_rows": 6000,
   "live_counts": {
@@ -114,5 +114,34 @@
     "rlvr_train": 496,
     "rlvr_eval": 124
   },
-  "brochure_pdf": "Global_Macro_Model_v8_Brochure.pdf"
+  "brochure_pdf": "Global_Macro_Model_v8_Brochure.pdf",
+  "economist_prose_sample_rows": 28,
+  "economist_prose_sample_by_task": {
+    "grounded_prose_causal_explainer": 4,
+    "grounded_prose_country_showdown": 4,
+    "grounded_prose_fx_and_markets": 4,
+    "grounded_prose_inflation_rates_deepdive": 4,
+    "grounded_prose_plain_english_brief": 4,
+    "grounded_prose_pm_bottom_line": 4,
+    "grounded_prose_skeptical_followup": 4
+  },
+  "commercial_packs_available": {
+    "pack_a_1k": {
+      "price_usd": 20000,
+      "exclusive_price_usd": 35000,
+      "simulations": 1000,
+      "sft_model_live": 119113,
+      "rlvr_model_live": 93104,
+      "economist_prose": 10303,
+      "parquet_rows": 1200000
+    },
+    "pack_b_10k": {
+      "price_usd": 125000,
+      "simulations": 10000,
+      "sft_model_live": 1190113,
+      "rlvr_model_live": 930104,
+      "economist_prose": 19213,
+      "parquet_rows": 12000000
+    }
+  }
 }
